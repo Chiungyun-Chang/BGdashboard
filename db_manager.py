@@ -120,9 +120,9 @@ def get_player_history(player_name=None):
             df['played_at'] = pd.to_datetime(df['played_at'])
             if df['played_at'].dt.tz is None:
                 # If naive, assume it's UTC from the DB, then convert to PST
-                df['played_at'] = df['played_at'].dt.tz_localize('UTC').dt.tz_convert('US/Pacific')
+                df['played_at'] = df['played_at'].dt.tz_localize('UTC').dt.tz_convert('America/Los_Angeles')
             else:
-                df['played_at'] = df['played_at'].dt.tz_convert('US/Pacific')
+                df['played_at'] = df['played_at'].dt.tz_convert('America/Los_Angeles')
             # Format back to a clean string for UI
             df['played_at'] = df['played_at'].dt.strftime('%Y-%m-%d %H:%M:%S PST')
 
@@ -190,9 +190,9 @@ def get_recent_activity(limit=5):
         if 'played_at' in df.columns:
             df['played_at'] = pd.to_datetime(df['played_at'])
             if df['played_at'].dt.tz is None:
-                df['played_at'] = df['played_at'].dt.tz_localize('UTC').dt.tz_convert('US/Pacific')
+                df['played_at'] = df['played_at'].dt.tz_localize('UTC').dt.tz_convert('America/Los_Angeles')
             else:
-                df['played_at'] = df['played_at'].dt.tz_convert('US/Pacific')
+                df['played_at'] = df['played_at'].dt.tz_convert('America/Los_Angeles')
             df['played_at'] = df['played_at'].dt.strftime('%H:%M PST')
             
         return df.to_dict('records')
