@@ -19,6 +19,21 @@ from recommender import Recommender
 # Setup
 # -----------------------------------------------------------------------------
 st.set_page_config(page_title="BoardGame Recommender", layout="wide", initial_sidebar_state="collapsed")
+st.markdown("""
+<div style="position: relative;">
+    <div class="dice-container-topright">
+        <div class="dice">
+            <div class="face front">⚀</div>
+            <div class="face back">⚅</div>
+            <div class="face right">⚁</div>
+            <div class="face left">⚄</div>
+            <div class="face top">⚂</div>
+            <div class="face bottom">⚃</div>
+        </div>
+    </div>
+</div>
+""", unsafe_allow_html=True) #dice on top right
+
 st.title("BoardGame Recommender")
 
 GAME_ATTRIBUTES = get_game_attributes()
@@ -137,7 +152,7 @@ st.markdown("""
     /* Import Space Grotesk font */
     @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
     
-    /* Main app styling - Cream/Nude background */
+    /* Main app styling nude */
     .main {
         background-color: #F5F1E8;
         font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -461,6 +476,108 @@ st.markdown("""
     .stCaption {
         font-family: 'Space Grotesk', sans-serif !important;
     }
+  #put rotating gold dice here
+    /* ============================================
+    GOLD DICE ROTATING
+   ============================================ */
+            
+.dice-container-topright {
+    position: fixed;
+    top: 80px;
+    right: 30px;
+    perspective: 600px;
+    width: 50px;
+    height: 50px;
+    z-index: 999999;
+    pointer-events: auto;
+}
+
+.dice {
+    width: 50px;
+    height: 50px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: rotate-dice 8s infinite linear;
+}
+
+@keyframes rotate-dice {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+    25% {
+        transform: rotateX(90deg) rotateY(90deg);
+    }
+    50% {
+        transform: rotateX(180deg) rotateY(180deg);
+    }
+    75% {
+        transform: rotateX(270deg) rotateY(270deg);
+    }
+    100% {
+        transform: rotateX(360deg) rotateY(360deg);
+    }
+}
+
+.dice .face {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(145deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
+    border: 2px solid #B8860B;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    color: #3E2723;
+    font-weight: 900;
+    box-shadow: 
+        inset 2px 2px 8px rgba(255, 255, 255, 0.5),
+        inset -2px -2px 8px rgba(184, 134, 11, 0.4),
+        0 4px 12px rgba(218, 165, 32, 0.5);
+    text-shadow: 
+        1px 1px 2px rgba(255, 255, 255, 0.8),
+        -1px -1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.dice .front {
+    transform: translateZ(25px);
+}
+
+.dice .back {
+    transform: rotateY(180deg) translateZ(25px);
+}
+
+.dice .right {
+    transform: rotateY(90deg) translateZ(25px);
+}
+
+.dice .left {
+    transform: rotateY(-90deg) translateZ(25px);
+}
+
+.dice .top {
+    transform: rotateX(90deg) translateZ(25px);
+}
+
+.dice .bottom {
+    transform: rotateX(-90deg) translateZ(25px);
+}
+
+/* Hover effect */
+.dice-container-topright:hover .dice {
+    animation: rotate-dice-fast 2s infinite linear;
+}
+
+@keyframes rotate-dice-fast {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+    100% {
+        transform: rotateX(360deg) rotateY(360deg);
+    }
+}
+}
 </style>
 """, unsafe_allow_html=True)
 
