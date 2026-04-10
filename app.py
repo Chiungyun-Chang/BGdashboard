@@ -20,7 +20,8 @@ from recommender import Recommender
 # -----------------------------------------------------------------------------
 st.set_page_config(page_title="BoardGame Recommender", layout="wide", initial_sidebar_state="collapsed")
 st.markdown("""
-<div style="position: relative;">
+<div style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 1rem; margin-bottom: 2rem;">
+    <h1 style="margin: 0 !important; padding: 0 !important;">BoardGame Recommender</h1>
     <div class="dice-container-topright">
         <div class="dice">
             <div class="face front">⚀</div>
@@ -32,9 +33,7 @@ st.markdown("""
         </div>
     </div>
 </div>
-""", unsafe_allow_html=True) #dice on top right
-
-st.title("BoardGame Recommender")
+""", unsafe_allow_html=True)
 
 GAME_ATTRIBUTES = get_game_attributes()
 available_games = list(GAME_ATTRIBUTES.keys())
@@ -481,14 +480,11 @@ st.markdown("""
    ============================================ */
             
 .dice-container-topright {
-    position: fixed;
-    top: 75px; 
-    right: 20px;
+    position: relative;
     perspective: 600px;
     width: 50px;
     height: 50px;
-    z-index: 999999;
-    pointer-events: auto;
+    z-index: 99;
 }
 
 .dice {
