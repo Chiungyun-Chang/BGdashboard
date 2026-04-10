@@ -476,15 +476,14 @@ st.markdown("""
     .stCaption {
         font-family: 'Space Grotesk', sans-serif !important;
     }
-  #put rotating gold dice here
     /* ============================================
     GOLD DICE ROTATING
    ============================================ */
             
 .dice-container-topright {
     position: fixed;
-    top: 15px;
-    right: 15px;
+    top: 75px; 
+    right: 20px;
     perspective: 600px;
     width: 50px;
     height: 50px;
