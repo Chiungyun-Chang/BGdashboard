@@ -91,9 +91,9 @@ with dash_col1:
             p2 = top_players[1]
             p3 = top_players[2]
             
-            s1 = f"<br>Best: {p1['highest_score']}" if p1['highest_score'] is not None else ""
-            s2 = f"<br>Best: {p2['highest_score']}" if p2['highest_score'] is not None else ""
-            s3 = f"<br>Best: {p3['highest_score']}" if p3['highest_score'] is not None else ""
+            s1 = f"<br>best score: {p1['highest_score']}" if p1['highest_score'] is not None else ""
+            s2 = f"<br>best score: {p2['highest_score']}" if p2['highest_score'] is not None else ""
+            s3 = f"<br>best score: {p3['highest_score']}" if p3['highest_score'] is not None else ""
             
             # Secure against XSS injections from user-generated player names
             name1 = html.escape(str(p1['player_name']))
@@ -107,21 +107,21 @@ with dash_col1:
                     <div class="podium-box podium-2">
                         <div class="podium-rank">🥈</div>
                     </div>
-                    <div class="podium-stats">Wins: {p2['wins']}{s2}</div>
+                    <div class="podium-stats">win {p2['wins']} times{s2}</div>
                 </div>
                 <div class="podium-column">
                     <div class="podium-name-top">{name1}</div>
                     <div class="podium-box podium-1">
                         <div class="podium-rank">🥇</div>
                     </div>
-                    <div class="podium-stats">Wins: {p1['wins']}{s1}</div>
+                    <div class="podium-stats">win {p1['wins']} times{s1}</div>
                 </div>
                 <div class="podium-column">
                     <div class="podium-name-top">{name3}</div>
                     <div class="podium-box podium-3">
                         <div class="podium-rank">🥉</div>
                     </div>
-                    <div class="podium-stats">Wins: {p3['wins']}{s3}</div>
+                    <div class="podium-stats">win {p3['wins']} times{s3}</div>
                 </div>
             </div>
             """
