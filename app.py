@@ -483,8 +483,8 @@ st.markdown("""
             
 .dice-container-topright {
     position: fixed;
-    top: 80px;
-    right: 30px;
+    top: 15px;
+    right: 15px;
     perspective: 600px;
     width: 50px;
     height: 50px;
