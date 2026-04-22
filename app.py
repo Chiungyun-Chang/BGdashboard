@@ -39,6 +39,19 @@ st.markdown("""
 GAME_ATTRIBUTES = get_game_attributes()
 available_games = list(GAME_ATTRIBUTES.keys())
 
+# Player count lookup (not stored in DB, defined here for display)
+PLAYER_COUNT = {
+    "Catan": "3-4", "7 Wonders": "2-7", "Terraforming Mars": "1-5",
+    "Dominion": "2-4", "Splendor": "2-4", "Agricola": "1-5",
+    "Viticulture": "2-6", "Pandemic": "2-4", "Mansions of Madness": "1-5",
+    "The Resistance: Avalon": "5-10", "Ultimate Werewolf": "5-68",
+    "Dixit": "3-6", "Codenames": "4-8", "Betrayal at House on the Hill": "3-6",
+    "Arkham Horror": "1-6", "Wingspan": "1-5", "Pandemic Legacy: Season 1": "2-4",
+    "Twilight Imperium: Fourth Edition": "3-6", "7 Wonders Duel": "2",
+    "Root": "2-4", "Blood Rage": "2-4", "Scythe": "1-5", "Brass: Birmingham": "2-4",
+    "Ticket to Ride": "2-5",
+}
+
 # -----------------------------------------------------------------------------
 # Admin Login (Secure via Env Var)
 # -----------------------------------------------------------------------------
@@ -1139,6 +1152,20 @@ with col_ml:
                         category = stats.get('category', 'Unknown')
                         complexity = stats.get('complexity', 0)
                         
+                        duration_norm = stats.get('duration_norm', 0)
+                        duration_min = int(round(duration_norm * 180))
+                        duration_str = f"{duration_min} min" if duration_min > 0 else "—"
+                        players_str = PLAYER_COUNT.get(game_name, "—")
+
+                        # Badge color matching Explore Games carousel
+                        cat_lower = category.lower()
+                        if "cooperative" in cat_lower or "thematic" in cat_lower:
+                            badge_color = "linear-gradient(135deg,#5B8DB8,#3A6B99)"
+                        elif "party" in cat_lower:
+                            badge_color = "linear-gradient(135deg,#C87941,#A05A2C)"
+                        else:
+                            badge_color = "linear-gradient(135deg,#6B8E6F,#556B58)"
+
                         st.markdown(f"""
                         <div style="
                             background: #FFFFFF;
@@ -1151,16 +1178,20 @@ with col_ml:
                         ">
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem; padding-bottom:0.8rem; border-bottom:2px solid #E8DED0;">
                                 <h3 style="margin:0; font-size:1.3rem; color:#3E5641; font-weight:700;">#{i+1}. {game_name}</h3>
-                                <span style="padding:0.3rem 0.8rem; border-radius:20px; font-size:0.8rem; font-weight:600; background:linear-gradient(135deg,#6B8E6F,#556B58); color:white; white-space:nowrap;">{category}</span>
+                                <span style="padding:0.3rem 0.8rem; border-radius:20px; font-size:0.8rem; font-weight:600; background:{badge_color}; color:white; white-space:nowrap;">{category}</span>
                             </div>
-                            <div style="display:flex; gap:1rem;">
+                            <div style="display:flex; gap:0.8rem;">
+                                <div style="flex:1; text-align:center; background:#F5F1E8; border-radius:10px; padding:0.5rem;">
+                                    <span style="display:block; font-size:0.7rem; color:#8B6F47; text-transform:uppercase; letter-spacing:0.5px; font-weight:600; margin-bottom:0.2rem;">Players</span>
+                                    <span style="display:block; font-size:0.95rem; color:#3E5641; font-weight:700;">{players_str}</span>
+                                </div>
+                                <div style="flex:1; text-align:center; background:#F5F1E8; border-radius:10px; padding:0.5rem;">
+                                    <span style="display:block; font-size:0.7rem; color:#8B6F47; text-transform:uppercase; letter-spacing:0.5px; font-weight:600; margin-bottom:0.2rem;">Time</span>
+                                    <span style="display:block; font-size:0.95rem; color:#3E5641; font-weight:700;">{duration_str}</span>
+                                </div>
                                 <div style="flex:1; text-align:center; background:#F5F1E8; border-radius:10px; padding:0.5rem;">
                                     <span style="display:block; font-size:0.7rem; color:#8B6F47; text-transform:uppercase; letter-spacing:0.5px; font-weight:600; margin-bottom:0.2rem;">Match</span>
                                     <span style="display:block; font-size:0.95rem; color:#3E5641; font-weight:700;">{int(match_score * 100)}%</span>
-                                </div>
-                                <div style="flex:1; text-align:center; background:#F5F1E8; border-radius:10px; padding:0.5rem;">
-                                    <span style="display:block; font-size:0.7rem; color:#8B6F47; text-transform:uppercase; letter-spacing:0.5px; font-weight:600; margin-bottom:0.2rem;">Complexity</span>
-                                    <span style="display:block; font-size:0.95rem; color:#3E5641; font-weight:700;">{"★" * round(complexity * 5) + "☆" * (5 - round(complexity * 5))}</span>
                                 </div>
                             </div>
                         </div>
