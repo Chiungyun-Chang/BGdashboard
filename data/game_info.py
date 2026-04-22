@@ -24,24 +24,29 @@ NOTES:
 
 GAME_INFO = {
     "Catan": {
-        "desc": "Build settlements, trade resources, and expand your empire on the island of Catan. Race to 10 victory points!",
-        "tags": ["Dice Rolling", "Trading", "Building"],
+        "icon": "🎲",
+        "desc": "<strong>The Classic Settler's Game</strong></p><p>Build settlements, trade resources, and expand your empire on the island of Catan. Roll dice, negotiate with other players, and race to 10 victory points!",
+        "tags": ["🎲 Dice Rolling", "🤝 Trading", "🏘️ Building"],
     },
     "Pandemic": {
-        "desc": "Work as a team to contain four deadly diseases spreading across the globe. Coordinate your actions to save the world!",
-        "tags": ["Teamwork", "Strategy", "Urgent"],
+        "icon": "🦠",
+        "desc": "<strong>Save Humanity Together</strong></p><p>Work as a team to contain four deadly diseases spreading across the globe. Each player has unique abilities - coordinate your actions to save the world!",
+        "tags": ["🤝 Teamwork", "🧠 Strategy", "⏰ Urgent"],
     },
     "7 Wonders": {
-        "desc": "Draft cards to develop your civilization across three ages. Balance military, science, and wonders to achieve the highest score!",
-        "tags": ["Card Drafting", "Fast-Paced", "Multiple Paths"],
+        "icon": "🏛️",
+        "desc": "<strong>Build an Ancient Civilization</strong></p><p>Draft cards to develop your civilization across three ages. Balance military, science, commerce, and wonders to achieve the highest score!",
+        "tags": ["🃏 Card Drafting", "⚡ Fast-Paced", "🛤️ Multiple Paths"],
     },
     "Ticket to Ride": {
-        "desc": "Collect train cards and claim railway routes across the map. Complete your destination tickets to earn points and block opponents!",
-        "tags": ["Route Building", "Beginner-Friendly", "Beautiful Map"],
+        "icon": "🚂",
+        "desc": "<strong>Cross-Country Train Adventure</strong></p><p>Collect train cards and claim railway routes across the map. Complete your destination tickets to earn points and block opponents!",
+        "tags": ["🛤️ Route Building", "👶 Beginner-Friendly", "🗺️ Beautiful Map"],
     },
     "Codenames": {
-        "desc": "Two rival spymasters give one-word clues to help their teams identify secret agents. Avoid the assassin or lose instantly!",
-        "tags": ["Word Game", "Team Play", "Quick"],
+        "icon": "🕵️",
+        "desc": "<strong>Word Association Spy Game</strong></p><p>Two rival spymasters give one-word clues to help their teams identify secret agents. Avoid the assassin or lose instantly!",
+        "tags": ["🔠 Word Game", "👥 Team Play", "⚡ Quick"],
     },
     # ── Add more games below ──────────────────────────────────────────────────
     "Terraforming Mars": {

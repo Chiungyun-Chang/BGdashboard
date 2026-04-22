@@ -204,11 +204,12 @@ for gname, gdata in display_games:
         tags = tags_json
         
     tags_html = "".join([f'<span class="feature-tag">{tag}</span>' for tag in tags])
+    icon = gdata.get("icon", "🎲")
 
     carousel_cards_html += f"""
     <div class="game-card">
       <div class="game-card-header">
-        <h3>&#127922; {gname}</h3>
+        <h3>{icon} {gname}</h3>
         <span class="game-badge {badge_cls}">{cat}</span>
       </div>
       <div class="game-stats">

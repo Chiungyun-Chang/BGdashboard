@@ -122,22 +122,29 @@ def update_db():
     except Exception as e:
         print("Tags column already exists or error:", e)
 
+    try:
+        cursor.execute("ALTER TABLE games ADD COLUMN icon VARCHAR(10);")
+        print("Added 'icon' column.")
+    except Exception as e:
+        print("Icon column already exists or error:", e)
+
     # 2. Update the games
     print("Updating game information...")
     for game_name, info in GAME_INFO.items():
-        desc = info["desc"]
-        tags_json = json.dumps(info["tags"])
+        desc = info.get("desc", "")
+        tags_json = json.dumps(info.get("tags", []))
+        icon = info.get("icon", "🎲")
         try:
             cursor.execute(
-                "UPDATE games SET description = %s, tags = %s WHERE name = %s",
-                (desc, tags_json, game_name)
+                "UPDATE games SET description = %s, tags = %s, icon = %s WHERE name = %s",
+                (desc, tags_json, icon, game_name)
             )
         except Exception as e:
             # Fallback if the column name is game_name instead of name
             try:
                 cursor.execute(
-                    "UPDATE BoardGames SET description = %s, tags = %s WHERE game_name = %s",
-                    (desc, tags_json, game_name)
+                    "UPDATE BoardGames SET description = %s, tags = %s, icon = %s WHERE game_name = %s",
+                    (desc, tags_json, icon, game_name)
                 )
             except Exception as inner_e:
                 print(f"Failed to update {game_name}: {inner_e}")
