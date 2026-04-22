@@ -11,6 +11,7 @@ Run with: streamlit run app.py
 import os
 import html
 import streamlit as st
+import streamlit.components.v1 as components
 import plotly.graph_objects as go
 from db_manager import get_player_history, get_game_attributes, insert_match_result, delete_match_result, update_match_result, delete_player, get_top_games, get_top_players_for_game, get_recent_activity
 from recommender import Recommender
@@ -148,163 +149,62 @@ st.divider()
 st.markdown("## Explore Games")
 st.markdown("Scroll through to learn about each board game →")
 
-st.markdown("""
+components.html("""
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Space Grotesk', sans-serif; }
+  body { background: transparent; overflow-x: auto; }
+  .game-carousel-container { width: 100%; overflow-x: auto; overflow-y: hidden; padding: 1rem 0 1.5rem 0; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+  .game-carousel { display: flex; gap: 1.5rem; padding: 0.5rem 1rem 1rem 1rem; min-width: min-content; }
+  .game-card { min-width: 320px; max-width: 320px; background: #FFFFFF; border: 3px solid #B8C5B0; border-radius: 20px; padding: 1.5rem; box-shadow: 0 6px 25px rgba(107,142,111,0.15); transition: all 0.4s ease; flex-shrink: 0; }
+  .game-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 12px 40px rgba(107,142,111,0.25); border-color: #6B8E6F; }
+  .game-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.8rem; border-bottom: 2px solid #E8DED0; }
+  .game-card-header h3 { margin: 0; font-size: 1.4rem; color: #3E5641; font-weight: 700; }
+  .game-badge { padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; background: linear-gradient(135deg, #6B8E6F, #556B58); color: white; white-space: nowrap; }
+  .game-badge.cooperative { background: linear-gradient(135deg, #5B8DB8, #3A6B99); }
+  .game-badge.party { background: linear-gradient(135deg, #C87941, #A05A2C); }
+  .game-stats { display: flex; gap: 1rem; margin-bottom: 1rem; }
+  .stat-item { flex: 1; text-align: center; background: #F5F1E8; border-radius: 10px; padding: 0.5rem; }
+  .stat-label { display: block; font-size: 0.7rem; color: #8B6F47; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin-bottom: 0.2rem; }
+  .stat-value { display: block; font-size: 0.95rem; color: #3E5641; font-weight: 700; }
+  .game-description p { margin: 0.4rem 0; font-size: 0.9rem; line-height: 1.5; color: #5D5D5D; }
+  .game-description strong { color: #6B8E6F; font-size: 1rem; }
+  .game-features { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+  .feature-tag { padding: 0.3rem 0.7rem; background: #F5F1E8; border: 1.5px solid #B8C5B0; border-radius: 15px; font-size: 0.75rem; color: #6B8E6F; font-weight: 500; }
+  .game-carousel-container::-webkit-scrollbar { height: 6px; }
+  .game-carousel-container::-webkit-scrollbar-track { background: #E8DED0; border-radius: 10px; }
+  .game-carousel-container::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #B8C5B0, #6B8E6F); border-radius: 10px; }
+</style>
 <div class="game-carousel-container">
-    <div class="game-carousel">
-        
-        <div class="game-card">
-            <div class="game-card-header">
-                <h3> Catan</h3>
-                <span class="game-badge">Strategy</span>
-            </div>
-            <div class="game-stats">
-                <div class="stat-item">
-                    <span class="stat-label">Players</span>
-                    <span class="stat-value">3-4</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Time</span>
-                    <span class="stat-value">90 min</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Complexity</span>
-                    <span class="stat-value">★★★☆☆</span>
-                </div>
-            </div>
-            <div class="game-description">
-                <p><strong>The Classic Settler's Game</strong></p>
-                <p>Build settlements, trade resources, and expand your empire on the island of Catan. Roll dice, negotiate with other players, and race to 10 victory points!</p>
-                <div class="game-features">
-                    <span class="feature-tag"> Dice Rolling</span>
-                    <span class="feature-tag"> Trading</span>
-                    <span class="feature-tag"> Building</span>
-                </div>
-            </div>
-        </div>
-        
-        <div class="game-card">
-            <div class="game-card-header">
-                <h3> Pandemic</h3>
-                <span class="game-badge cooperative">Cooperative</span>
-            </div>
-            <div class="game-stats">
-                <div class="stat-item">
-                    <span class="stat-label">Players</span>
-                    <span class="stat-value">2-4</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Time</span>
-                    <span class="stat-value">45 min</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Complexity</span>
-                    <span class="stat-value">★★★☆☆</span>
-                </div>
-            </div>
-            <div class="game-description">
-                <p><strong>Save Humanity Together</strong></p>
-                <p>Work as a team to contain four deadly diseases spreading across the globe. Each player has unique abilities - coordinate your actions to save the world!</p>
-                <div class="game-features">
-                    <span class="feature-tag"> Teamwork</span>
-                    <span class="feature-tag"> Strategy</span>
-                    <span class="feature-tag"> Urgent</span>
-                </div>
-            </div>
-        </div>
-        
-        <div class="game-card">
-            <div class="game-card-header">
-                <h3> 7 Wonders</h3>
-                <span class="game-badge">Card Draft</span>
-            </div>
-            <div class="game-stats">
-                <div class="stat-item">
-                    <span class="stat-label">Players</span>
-                    <span class="stat-value">2-7</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Time</span>
-                    <span class="stat-value">30 min</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Complexity</span>
-                    <span class="stat-value">★★★☆☆</span>
-                </div>
-            </div>
-            <div class="game-description">
-                <p><strong>Build an Ancient Civilization</strong></p>
-                <p>Draft cards to develop your civilization across three ages. Balance military, science, commerce, and wonders to achieve the highest score!</p>
-                <div class="game-features">
-                    <span class="feature-tag"> Card Drafting</span>
-                    <span class="feature-tag"> Fast-Paced</span>
-                    <span class="feature-tag"> Multiple Paths</span>
-                </div>
-            </div>
-        </div>
-        
-        <div class="game-card">
-            <div class="game-card-header">
-                <h3> Ticket to Ride</h3>
-                <span class="game-badge">Family</span>
-            </div>
-            <div class="game-stats">
-                <div class="stat-item">
-                    <span class="stat-label">Players</span>
-                    <span class="stat-value">2-5</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Time</span>
-                    <span class="stat-value">60 min</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Complexity</span>
-                    <span class="stat-value">★★☆☆☆</span>
-                </div>
-            </div>
-            <div class="game-description">
-                <p><strong>Cross-Country Train Adventure</strong></p>
-                <p>Collect train cards and claim railway routes across the map. Complete your destination tickets to earn points and block opponents!</p>
-                <div class="game-features">
-                    <span class="feature-tag"> Route Building</span>
-                    <span class="feature-tag"> Beginner-Friendly</span>
-                    <span class="feature-tag"> Beautiful Map</span>
-                </div>
-            </div>
-        </div>
-        
-        <div class="game-card">
-            <div class="game-card-header">
-                <h3> Codenames</h3>
-                <span class="game-badge party">Party</span>
-            </div>
-            <div class="game-stats">
-                <div class="stat-item">
-                    <span class="stat-label">Players</span>
-                    <span class="stat-value">4-8</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Time</span>
-                    <span class="stat-value">15 min</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Complexity</span>
-                    <span class="stat-value">★☆☆☆☆</span>
-                </div>
-            </div>
-            <div class="game-description">
-                <p><strong>Word Association Spy Game</strong></p>
-                <p>Two rival spymasters give one-word clues to help their teams identify secret agents. Avoid the assassin or lose instantly!</p>
-                <div class="game-features">
-                    <span class="feature-tag"> Word Game</span>
-                    <span class="feature-tag"> Team Play</span>
-                    <span class="feature-tag"> Quick</span>
-                </div>
-            </div>
-        </div>
-        
+  <div class="game-carousel">
+    <div class="game-card">
+      <div class="game-card-header"><h3>&#127922; Catan</h3><span class="game-badge">Strategy</span></div>
+      <div class="game-stats"><div class="stat-item"><span class="stat-label">Players</span><span class="stat-value">3-4</span></div><div class="stat-item"><span class="stat-label">Time</span><span class="stat-value">90 min</span></div><div class="stat-item"><span class="stat-label">Complexity</span><span class="stat-value">&#9733;&#9733;&#9733;&#9734;&#9734;</span></div></div>
+      <div class="game-description"><p><strong>The Classic Settler's Game</strong></p><p>Build settlements, trade resources, and expand your empire on the island of Catan. Race to 10 victory points!</p><div class="game-features"><span class="feature-tag">Dice Rolling</span><span class="feature-tag">Trading</span><span class="feature-tag">Building</span></div></div>
     </div>
+    <div class="game-card">
+      <div class="game-card-header"><h3>&#129440; Pandemic</h3><span class="game-badge cooperative">Cooperative</span></div>
+      <div class="game-stats"><div class="stat-item"><span class="stat-label">Players</span><span class="stat-value">2-4</span></div><div class="stat-item"><span class="stat-label">Time</span><span class="stat-value">45 min</span></div><div class="stat-item"><span class="stat-label">Complexity</span><span class="stat-value">&#9733;&#9733;&#9733;&#9734;&#9734;</span></div></div>
+      <div class="game-description"><p><strong>Save Humanity Together</strong></p><p>Work as a team to contain four deadly diseases spreading across the globe. Coordinate your actions to save the world!</p><div class="game-features"><span class="feature-tag">Teamwork</span><span class="feature-tag">Strategy</span><span class="feature-tag">Urgent</span></div></div>
+    </div>
+    <div class="game-card">
+      <div class="game-card-header"><h3>&#127963; 7 Wonders</h3><span class="game-badge">Card Draft</span></div>
+      <div class="game-stats"><div class="stat-item"><span class="stat-label">Players</span><span class="stat-value">2-7</span></div><div class="stat-item"><span class="stat-label">Time</span><span class="stat-value">30 min</span></div><div class="stat-item"><span class="stat-label">Complexity</span><span class="stat-value">&#9733;&#9733;&#9733;&#9734;&#9734;</span></div></div>
+      <div class="game-description"><p><strong>Build an Ancient Civilization</strong></p><p>Draft cards to develop your civilization across three ages. Balance military, science, and wonders!</p><div class="game-features"><span class="feature-tag">Card Drafting</span><span class="feature-tag">Fast-Paced</span><span class="feature-tag">Multiple Paths</span></div></div>
+    </div>
+    <div class="game-card">
+      <div class="game-card-header"><h3>&#128646; Ticket to Ride</h3><span class="game-badge">Family</span></div>
+      <div class="game-stats"><div class="stat-item"><span class="stat-label">Players</span><span class="stat-value">2-5</span></div><div class="stat-item"><span class="stat-label">Time</span><span class="stat-value">60 min</span></div><div class="stat-item"><span class="stat-label">Complexity</span><span class="stat-value">&#9733;&#9733;&#9734;&#9734;&#9734;</span></div></div>
+      <div class="game-description"><p><strong>Cross-Country Train Adventure</strong></p><p>Collect train cards and claim railway routes. Complete your destination tickets to earn points!</p><div class="game-features"><span class="feature-tag">Route Building</span><span class="feature-tag">Beginner-Friendly</span><span class="feature-tag">Beautiful Map</span></div></div>
+    </div>
+    <div class="game-card">
+      <div class="game-card-header"><h3>&#128373; Codenames</h3><span class="game-badge party">Party</span></div>
+      <div class="game-stats"><div class="stat-item"><span class="stat-label">Players</span><span class="stat-value">4-8</span></div><div class="stat-item"><span class="stat-label">Time</span><span class="stat-value">15 min</span></div><div class="stat-item"><span class="stat-label">Complexity</span><span class="stat-value">&#9733;&#9734;&#9734;&#9734;&#9734;</span></div></div>
+      <div class="game-description"><p><strong>Word Association Spy Game</strong></p><p>Two rival spymasters give one-word clues to help their teams identify secret agents. Avoid the assassin!</p><div class="game-features"><span class="feature-tag">Word Game</span><span class="feature-tag">Team Play</span><span class="feature-tag">Quick</span></div></div>
+    </div>
+  </div>
 </div>
-""", unsafe_allow_html=True)
+""", height=420, scrolling=False)
 
 st.divider()
 
