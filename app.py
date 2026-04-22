@@ -17,6 +17,7 @@ import plotly.graph_objects as go
 from db_manager import get_player_history, get_game_attributes, insert_match_result, delete_match_result, update_match_result, delete_player, get_top_games, get_top_players_for_game, get_recent_activity
 from recommender import Recommender
 
+st.cache_data.clear() # Temporarily clear cache
 
 # -----------------------------------------------------------------------------
 # Setup
@@ -1233,12 +1234,9 @@ with col_ml:
                                     <span style="display:block; font-size:0.95rem; color:#3E5641; font-weight:700;">{"★" * round(complexity * 5) + "☆" * (5 - round(complexity * 5))}</span>
                                 </div>
                             </div>
-                            <div style="font-size: 0.9rem; line-height: 1.5; color: #5D5D5D; margin-bottom: 1.2rem;">
+                            <div style="font-size: 0.9rem; line-height: 1.5; color: #5D5D5D;">
                                 <p>{desc}</p>
                             </div>
-                            <a href="{bgg_url}" target="_blank" style="display:block; text-align:center; background:#E8DED0; color:#5D5D5D; padding:0.5rem; border-radius:10px; font-weight:600; font-size:0.85rem; text-decoration:none;">
-                                🔍 View on BoardGameGeek ↗
-                            </a>
                         </div>
                         """, unsafe_allow_html=True)
                                 
