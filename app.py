@@ -152,7 +152,6 @@ st.markdown("""
 <div class="game-carousel-container">
     <div class="game-carousel">
         
-        <!-- Game 1: Catan -->
         <div class="game-card">
             <div class="game-card-header">
                 <h3> Catan</h3>
@@ -183,7 +182,6 @@ st.markdown("""
             </div>
         </div>
         
-        <!-- Game 2: Pandemic -->
         <div class="game-card">
             <div class="game-card-header">
                 <h3> Pandemic</h3>
@@ -214,7 +212,6 @@ st.markdown("""
             </div>
         </div>
         
-        <!-- Game 3: 7 Wonders -->
         <div class="game-card">
             <div class="game-card-header">
                 <h3> 7 Wonders</h3>
@@ -245,7 +242,6 @@ st.markdown("""
             </div>
         </div>
         
-        <!-- Game 4: Ticket to Ride -->
         <div class="game-card">
             <div class="game-card-header">
                 <h3> Ticket to Ride</h3>
@@ -276,7 +272,6 @@ st.markdown("""
             </div>
         </div>
         
-        <!-- Game 5: Codenames -->
         <div class="game-card">
             <div class="game-card-header">
                 <h3> Codenames</h3>
@@ -742,8 +737,8 @@ st.markdown("""
         transform: rotateX(360deg) rotateY(360deg);
     }
 }
-}
-            
+
+
 /* ============================================
    Explore Games Carousel
    ============================================ */
