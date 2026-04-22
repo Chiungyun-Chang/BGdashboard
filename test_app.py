@@ -1,4 +1,4 @@
-simport os
+import os
 import streamlit as st
 from db_manager import get_player_history, get_game_attributes
 from recommender import Recommender

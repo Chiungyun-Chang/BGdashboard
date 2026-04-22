@@ -143,6 +143,176 @@ with dash_col2:
 
 st.divider()
 
+# GAME INFORMATION CAROUSEL
+
+st.markdown("## Explore Games")
+st.markdown("Scroll through to learn about each board game →")
+
+st.markdown("""
+<div class="game-carousel-container">
+    <div class="game-carousel">
+        
+        <!-- Game 1: Catan -->
+        <div class="game-card">
+            <div class="game-card-header">
+                <h3> Catan</h3>
+                <span class="game-badge">Strategy</span>
+            </div>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Players</span>
+                    <span class="stat-value">3-4</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Time</span>
+                    <span class="stat-value">90 min</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Complexity</span>
+                    <span class="stat-value">★★★☆☆</span>
+                </div>
+            </div>
+            <div class="game-description">
+                <p><strong>The Classic Settler's Game</strong></p>
+                <p>Build settlements, trade resources, and expand your empire on the island of Catan. Roll dice, negotiate with other players, and race to 10 victory points!</p>
+                <div class="game-features">
+                    <span class="feature-tag"> Dice Rolling</span>
+                    <span class="feature-tag"> Trading</span>
+                    <span class="feature-tag"> Building</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Game 2: Pandemic -->
+        <div class="game-card">
+            <div class="game-card-header">
+                <h3> Pandemic</h3>
+                <span class="game-badge cooperative">Cooperative</span>
+            </div>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Players</span>
+                    <span class="stat-value">2-4</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Time</span>
+                    <span class="stat-value">45 min</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Complexity</span>
+                    <span class="stat-value">★★★☆☆</span>
+                </div>
+            </div>
+            <div class="game-description">
+                <p><strong>Save Humanity Together</strong></p>
+                <p>Work as a team to contain four deadly diseases spreading across the globe. Each player has unique abilities - coordinate your actions to save the world!</p>
+                <div class="game-features">
+                    <span class="feature-tag"> Teamwork</span>
+                    <span class="feature-tag"> Strategy</span>
+                    <span class="feature-tag"> Urgent</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Game 3: 7 Wonders -->
+        <div class="game-card">
+            <div class="game-card-header">
+                <h3> 7 Wonders</h3>
+                <span class="game-badge">Card Draft</span>
+            </div>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Players</span>
+                    <span class="stat-value">2-7</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Time</span>
+                    <span class="stat-value">30 min</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Complexity</span>
+                    <span class="stat-value">★★★☆☆</span>
+                </div>
+            </div>
+            <div class="game-description">
+                <p><strong>Build an Ancient Civilization</strong></p>
+                <p>Draft cards to develop your civilization across three ages. Balance military, science, commerce, and wonders to achieve the highest score!</p>
+                <div class="game-features">
+                    <span class="feature-tag"> Card Drafting</span>
+                    <span class="feature-tag"> Fast-Paced</span>
+                    <span class="feature-tag"> Multiple Paths</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Game 4: Ticket to Ride -->
+        <div class="game-card">
+            <div class="game-card-header">
+                <h3> Ticket to Ride</h3>
+                <span class="game-badge">Family</span>
+            </div>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Players</span>
+                    <span class="stat-value">2-5</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Time</span>
+                    <span class="stat-value">60 min</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Complexity</span>
+                    <span class="stat-value">★★☆☆☆</span>
+                </div>
+            </div>
+            <div class="game-description">
+                <p><strong>Cross-Country Train Adventure</strong></p>
+                <p>Collect train cards and claim railway routes across the map. Complete your destination tickets to earn points and block opponents!</p>
+                <div class="game-features">
+                    <span class="feature-tag"> Route Building</span>
+                    <span class="feature-tag"> Beginner-Friendly</span>
+                    <span class="feature-tag"> Beautiful Map</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Game 5: Codenames -->
+        <div class="game-card">
+            <div class="game-card-header">
+                <h3> Codenames</h3>
+                <span class="game-badge party">Party</span>
+            </div>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Players</span>
+                    <span class="stat-value">4-8</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Time</span>
+                    <span class="stat-value">15 min</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Complexity</span>
+                    <span class="stat-value">★☆☆☆☆</span>
+                </div>
+            </div>
+            <div class="game-description">
+                <p><strong>Word Association Spy Game</strong></p>
+                <p>Two rival spymasters give one-word clues to help their teams identify secret agents. Avoid the assassin or lose instantly!</p>
+                <div class="game-features">
+                    <span class="feature-tag"> Word Game</span>
+                    <span class="feature-tag"> Team Play</span>
+                    <span class="feature-tag"> Quick</span>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+""", unsafe_allow_html=True)
+
+st.divider()
+
 col_data, col_ml = st.columns([1, 1])
 
 # Custom CSS 
@@ -572,6 +742,171 @@ st.markdown("""
         transform: rotateX(360deg) rotateY(360deg);
     }
 }
+}
+            
+/* ============================================
+   Explore Games Carousel
+   ============================================ */
+
+.game-carousel-container {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2rem 0;
+    margin: 2rem 0;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.game-carousel {
+    display: flex;
+    gap: 2rem;
+    padding: 0 1rem 1rem 1rem;
+    min-width: min-content;
+}
+
+.game-card {
+    min-width: 350px;
+    max-width: 350px;
+    background: #FFFFFF;
+    border: 3px solid #B8C5B0;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 6px 25px rgba(107, 142, 111, 0.15);
+    transition: all 0.4s ease;
+    flex-shrink: 0;
+}
+
+.game-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(107, 142, 111, 0.25);
+    border-color: #6B8E6F;
+}
+
+.game-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #E8DED0;
+}
+
+.game-card-header h3 {
+    margin: 0 !important;
+    font-size: 1.8rem !important;
+    color: #3E5641 !important;
+    font-weight: 700 !important;
+}
+
+.game-badge {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #6B8E6F 0%, #556B58 100%);
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.game-badge.cooperative {
+    background: linear-gradient(135deg, #27AE60 0%, #1E8449 100%);
+}
+
+.game-badge.party {
+    background: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%);
+}
+
+.game-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #F5F1E8 0%, #E8DED0 100%);
+    border-radius: 12px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #8B6F47;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.stat-value {
+    font-size: 1.1rem;
+    color: #3E5641;
+    font-weight: 700;
+}
+
+.game-description {
+    margin-top: 1.5rem;
+}
+
+.game-description p {
+    margin: 0.5rem 0 !important;
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    color: #5D5D5D !important;
+}
+
+.game-description strong {
+    color: #6B8E6F;
+    font-size: 1.1rem;
+}
+
+.game-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.feature-tag {
+    padding: 0.4rem 0.8rem;
+    background: #FFFFFF;
+    border: 1.5px solid #B8C5B0;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    color: #6B8E6F;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.feature-tag:hover {
+    background: #6B8E6F;
+    color: #FFFFFF;
+    border-color: #6B8E6F;
+}
+
+/* Custom scrollbar for carousel */
+.game-carousel-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.game-carousel-container::-webkit-scrollbar-track {
+    background: #E8DED0;
+    border-radius: 10px;
+}
+
+.game-carousel-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #B8C5B0 0%, #6B8E6F 100%);
+    border-radius: 10px;
+}
+
+.game-carousel-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #6B8E6F 0%, #556B58 100%);
 }
 </style>
 """, unsafe_allow_html=True)
