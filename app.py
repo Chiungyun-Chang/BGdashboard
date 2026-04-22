@@ -11,10 +11,13 @@ Run with: streamlit run app.py
 import os
 import html
 import streamlit as st
+import pandas as pd
 import streamlit.components.v1 as components
 import plotly.graph_objects as go
 from db_manager import get_player_history, get_game_attributes, insert_match_result, delete_match_result, update_match_result, delete_player, get_top_games, get_top_players_for_game, get_recent_activity
 from recommender import Recommender
+
+st.cache_data.clear() # Force clear cache to fetch new database descriptions/tags
 
 # -----------------------------------------------------------------------------
 # Setup
@@ -252,7 +255,8 @@ if see_all:
       .game-description p {{ margin: 0.4rem 0; font-size: 0.9rem; line-height: 1.5; color: #5D5D5D; }}
       .game-description strong {{ color: #6B8E6F; font-size: 1rem; }}
       .game-features {{ display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }}
-      .feature-tag {{ padding: 0.3rem 0.7rem; background: #F5F1E8; border: 1.5px solid #B8C5B0; border-radius: 15px; font-size: 0.75rem; color: #6B8E6F; font-weight: 500; }}
+      .feature-tag {{ padding: 0.4rem 0.8rem; background: #FFFFFF; border: 1.5px solid #B8C5B0; border-radius: 15px; font-size: 0.8rem; color: #6B8E6F; font-weight: 500; transition: all 0.3s ease; }}
+      .feature-tag:hover {{ background: #6B8E6F; color: #FFFFFF; border-color: #6B8E6F; }}
     </style>
     <div class="game-grid">
       {carousel_cards_html}
@@ -284,7 +288,8 @@ else:
       .game-description p {{ margin: 0.4rem 0; font-size: 0.9rem; line-height: 1.5; color: #5D5D5D; }}
       .game-description strong {{ color: #6B8E6F; font-size: 1rem; }}
       .game-features {{ display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }}
-      .feature-tag {{ padding: 0.3rem 0.7rem; background: #F5F1E8; border: 1.5px solid #B8C5B0; border-radius: 15px; font-size: 0.75rem; color: #6B8E6F; font-weight: 500; }}
+      .feature-tag {{ padding: 0.4rem 0.8rem; background: #FFFFFF; border: 1.5px solid #B8C5B0; border-radius: 15px; font-size: 0.8rem; color: #6B8E6F; font-weight: 500; transition: all 0.3s ease; }}
+      .feature-tag:hover {{ background: #6B8E6F; color: #FFFFFF; border-color: #6B8E6F; }}
       .game-carousel-container::-webkit-scrollbar {{ height: 6px; }}
       .game-carousel-container::-webkit-scrollbar-track {{ background: #E8DED0; border-radius: 10px; }}
       .game-carousel-container::-webkit-scrollbar-thumb {{ background: linear-gradient(90deg, #B8C5B0, #6B8E6F); border-radius: 10px; }}
