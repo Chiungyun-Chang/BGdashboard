@@ -153,10 +153,11 @@ components.html("""
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Space Grotesk', sans-serif; }
-  body { background: transparent; overflow-x: auto; }
-  .game-carousel-container { width: 100%; overflow-x: auto; overflow-y: hidden; padding: 1rem 0 1.5rem 0; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+  body { background: transparent; overflow: hidden; }
+  .game-carousel-container { width: 100%; overflow-x: auto; overflow-y: hidden; padding: 1rem 0 1rem 0; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; cursor: grab; user-select: none; }
+  .game-carousel-container.dragging { cursor: grabbing; scroll-behavior: auto; }
   .game-carousel { display: flex; gap: 1.5rem; padding: 0.5rem 1rem 1rem 1rem; min-width: min-content; }
-  .game-card { min-width: 320px; max-width: 320px; background: #FFFFFF; border: 3px solid #B8C5B0; border-radius: 20px; padding: 1.5rem; box-shadow: 0 6px 25px rgba(107,142,111,0.15); transition: all 0.4s ease; flex-shrink: 0; }
+  .game-card { min-width: 320px; max-width: 320px; background: #FFFFFF; border: 3px solid #B8C5B0; border-radius: 20px; padding: 1.5rem; box-shadow: 0 6px 25px rgba(107,142,111,0.15); transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease; flex-shrink: 0; }
   .game-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 12px 40px rgba(107,142,111,0.25); border-color: #6B8E6F; }
   .game-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.8rem; border-bottom: 2px solid #E8DED0; }
   .game-card-header h3 { margin: 0; font-size: 1.4rem; color: #3E5641; font-weight: 700; }
@@ -174,8 +175,11 @@ components.html("""
   .game-carousel-container::-webkit-scrollbar { height: 6px; }
   .game-carousel-container::-webkit-scrollbar-track { background: #E8DED0; border-radius: 10px; }
   .game-carousel-container::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #B8C5B0, #6B8E6F); border-radius: 10px; }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #D4CEC3; transition: background 0.3s ease, transform 0.3s ease; cursor: pointer; }
+  .dot.active { background: #6B8E6F; transform: scale(1.3); }
 </style>
-<div class="game-carousel-container">
+<div class="game-carousel-container" id="carousel">
   <div class="game-carousel">
     <div class="game-card">
       <div class="game-card-header"><h3>&#127922; Catan</h3><span class="game-badge">Strategy</span></div>
@@ -204,7 +208,88 @@ components.html("""
     </div>
   </div>
 </div>
-""", height=420, scrolling=False)
+<div class="dots" id="dots">
+  <div class="dot active" onclick="goTo(0)"></div>
+  <div class="dot" onclick="goTo(1)"></div>
+  <div class="dot" onclick="goTo(2)"></div>
+  <div class="dot" onclick="goTo(3)"></div>
+  <div class="dot" onclick="goTo(4)"></div>
+</div>
+<script>
+  const carousel = document.getElementById('carousel');
+  const dots = document.querySelectorAll('.dot');
+  const CARD_WIDTH = 320 + 24; // card + gap
+  const TOTAL = 5;
+  let current = 0;
+  let isHovered = false;
+  let isDragging = false;
+  let startX = 0;
+  let scrollLeft = 0;
+
+  function goTo(index) {
+    current = index;
+    carousel.scrollTo({ left: index * CARD_WIDTH, behavior: 'smooth' });
+    dots.forEach((d, i) => d.classList.toggle('active', i === index));
+  }
+
+  function nextCard() {
+    if (!isHovered && !isDragging) {
+      goTo((current + 1) % TOTAL);
+    }
+  }
+
+  // Auto-scroll every 3 seconds
+  setInterval(nextCard, 3000);
+
+  // Pause on hover
+  carousel.addEventListener('mouseenter', () => isHovered = true);
+  carousel.addEventListener('mouseleave', () => { isHovered = false; isDragging = false; carousel.classList.remove('dragging'); });
+
+  // Mouse drag to scroll
+  carousel.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    startX = e.pageX - carousel.offsetLeft;
+    scrollLeft = carousel.scrollLeft;
+    carousel.classList.add('dragging');
+  });
+  carousel.addEventListener('mouseup', (e) => {
+    if (isDragging) {
+      const x = e.pageX - carousel.offsetLeft;
+      const moved = x - startX;
+      if (Math.abs(moved) > 50) {
+        goTo(moved < 0 ? Math.min(current + 1, TOTAL - 1) : Math.max(current - 1, 0));
+      }
+    }
+    isDragging = false;
+    carousel.classList.remove('dragging');
+  });
+  carousel.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const x = e.pageX - carousel.offsetLeft;
+    carousel.scrollLeft = scrollLeft - (x - startX);
+  });
+
+  // Touch support
+  let touchStartX = 0;
+  carousel.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; scrollLeft = carousel.scrollLeft; });
+  carousel.addEventListener('touchend', (e) => {
+    const moved = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(moved) > 50) {
+      goTo(moved < 0 ? Math.min(current + 1, TOTAL - 1) : Math.max(current - 1, 0));
+    }
+  });
+
+  // Update dots on manual scroll
+  carousel.addEventListener('scroll', () => {
+    const idx = Math.round(carousel.scrollLeft / CARD_WIDTH);
+    if (idx !== current) {
+      current = idx;
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+  });
+</script>
+""", height=470, scrolling=False)
 
 st.divider()
 
