@@ -159,8 +159,13 @@ st.divider()
 
 # GAME INFORMATION CAROUSEL
 
-st.markdown("## Explore Games")
-st.markdown("Scroll through to learn about each board game →")
+col1, col2 = st.columns([4, 1])
+with col1:
+    st.markdown("## Explore Games")
+    st.markdown("Scroll through to learn about each board game →")
+with col2:
+    st.write("") # Spacing alignment
+    see_all = st.toggle("See All Games", value=False)
 
 import json
 
@@ -171,8 +176,11 @@ def _badge_class(cat: str) -> str:
     if "party" in c: return "party"
     return ""
 
+all_games = list(GAME_ATTRIBUTES.items())
+display_games = all_games if see_all else all_games[:5]
+
 carousel_cards_html = ""
-for gname, gdata in GAME_ATTRIBUTES.items():
+for gname, gdata in display_games:
     cat      = gdata.get("category", "Unknown")
     badge_cls = _badge_class(cat)
     players  = PLAYER_COUNT.get(gname, "—")
@@ -214,80 +222,117 @@ for gname, gdata in GAME_ATTRIBUTES.items():
       </div>
     </div>"""
 
-n_games = len(GAME_ATTRIBUTES)
+n_games = len(display_games)
 dots_html = "".join(
     f'<div class="dot {"active" if i == 0 else ""}" onclick="goTo({i})"></div>'
     for i in range(n_games)
 )
 
-components.html(f"""
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
-  * {{ box-sizing: border-box; margin: 0; padding: 0; font-family: 'Space Grotesk', sans-serif; }}
-  body {{ background: transparent; overflow: hidden; }}
-  .game-carousel-container {{ width: 100%; overflow-x: auto; overflow-y: hidden; padding: 1rem 0 1rem 0; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; cursor: grab; user-select: none; }}
-  .game-carousel-container.dragging {{ cursor: grabbing; scroll-behavior: auto; }}
-  .game-carousel {{ display: flex; gap: 1.5rem; padding: 0.5rem 1rem 1rem 1rem; min-width: min-content; }}
-  .game-card {{ min-width: 320px; max-width: 320px; background: #FFFFFF; border: 3px solid #B8C5B0; border-radius: 20px; padding: 1.5rem; box-shadow: 0 6px 25px rgba(107,142,111,0.15); transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease; flex-shrink: 0; }}
-  .game-card:hover {{ transform: translateY(-8px) scale(1.02); box-shadow: 0 12px 40px rgba(107,142,111,0.25); border-color: #6B8E6F; }}
-  .game-card-header {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.8rem; border-bottom: 2px solid #E8DED0; }}
-  .game-card-header h3 {{ margin: 0; font-size: 1.3rem; color: #3E5641; font-weight: 700; }}
-  .game-badge {{ padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; background: linear-gradient(135deg, #6B8E6F, #556B58); color: white; white-space: nowrap; }}
-  .game-badge.cooperative {{ background: linear-gradient(135deg, #5B8DB8, #3A6B99); }}
-  .game-badge.party {{ background: linear-gradient(135deg, #C87941, #A05A2C); }}
-  .game-stats {{ display: flex; gap: 0.8rem; margin-top: 0.8rem; }}
-  .stat-item {{ flex: 1; text-align: center; background: #F5F1E8; border-radius: 10px; padding: 0.5rem; }}
-  .stat-label {{ display: block; font-size: 0.7rem; color: #8B6F47; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin-bottom: 0.2rem; }}
-  .stat-value {{ display: block; font-size: 0.9rem; color: #3E5641; font-weight: 700; }}
-  .game-carousel-container::-webkit-scrollbar {{ height: 6px; }}
-  .game-carousel-container::-webkit-scrollbar-track {{ background: #E8DED0; border-radius: 10px; }}
-  .game-carousel-container::-webkit-scrollbar-thumb {{ background: linear-gradient(90deg, #B8C5B0, #6B8E6F); border-radius: 10px; }}
-  .dots {{ display: flex; justify-content: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }}
-  .dot {{ width: 9px; height: 9px; border-radius: 50%; background: #D4CEC3; transition: background 0.3s ease, transform 0.3s ease; cursor: pointer; }}
-  .dot.active {{ background: #6B8E6F; transform: scale(1.3); }}
-</style>
-<div class="game-carousel-container" id="carousel">
-  <div class="game-carousel">
-    {carousel_cards_html}
-  </div>
-</div>
-<div class="dots" id="dots">{dots_html}</div>
-<script>
-  const carousel = document.getElementById('carousel');
-  const dots = document.querySelectorAll('.dot');
-  const CARD_WIDTH = 320 + 24;
-  const TOTAL = {n_games};
-  let current = 0, isHovered = false, isDragging = false, startX = 0, scrollLeft = 0;
+if see_all:
+    # Grid Layout for all games
+    components.html(f"""
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+      * {{ box-sizing: border-box; margin: 0; padding: 0; font-family: 'Space Grotesk', sans-serif; }}
+      body {{ background: transparent; padding-bottom: 2rem; }}
+      .game-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; padding: 0.5rem; }}
+      .game-card {{ background: #FFFFFF; border: 3px solid #B8C5B0; border-radius: 20px; padding: 1.5rem; box-shadow: 0 6px 25px rgba(107,142,111,0.15); transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease; }}
+      .game-card:hover {{ transform: translateY(-8px) scale(1.02); box-shadow: 0 12px 40px rgba(107,142,111,0.25); border-color: #6B8E6F; }}
+      .game-card-header {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.8rem; border-bottom: 2px solid #E8DED0; }}
+      .game-card-header h3 {{ margin: 0; font-size: 1.3rem; color: #3E5641; font-weight: 700; }}
+      .game-badge {{ padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; background: linear-gradient(135deg, #6B8E6F, #556B58); color: white; white-space: nowrap; }}
+      .game-badge.cooperative {{ background: linear-gradient(135deg, #5B8DB8, #3A6B99); }}
+      .game-badge.party {{ background: linear-gradient(135deg, #C87941, #A05A2C); }}
+      .game-stats {{ display: flex; gap: 0.8rem; margin-top: 0.8rem; }}
+      .stat-item {{ flex: 1; text-align: center; background: #F5F1E8; border-radius: 10px; padding: 0.5rem; }}
+      .stat-label {{ display: block; font-size: 0.7rem; color: #8B6F47; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin-bottom: 0.2rem; }}
+      .stat-value {{ display: block; font-size: 0.9rem; color: #3E5641; font-weight: 700; }}
+      .game-description {{ margin-top: 1rem; }}
+      .game-description p {{ margin: 0.4rem 0; font-size: 0.9rem; line-height: 1.5; color: #5D5D5D; }}
+      .game-description strong {{ color: #6B8E6F; font-size: 1rem; }}
+      .game-features {{ display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }}
+      .feature-tag {{ padding: 0.3rem 0.7rem; background: #F5F1E8; border: 1.5px solid #B8C5B0; border-radius: 15px; font-size: 0.75rem; color: #6B8E6F; font-weight: 500; }}
+    </style>
+    <div class="game-grid">
+      {carousel_cards_html}
+    </div>
+    """, height=1200, scrolling=True)
 
-  function goTo(index) {{
-    current = index;
-    carousel.scrollTo({{ left: index * CARD_WIDTH, behavior: 'smooth' }});
-    dots.forEach((d, i) => d.classList.toggle('active', i === index));
-  }}
-  setInterval(() => {{ if (!isHovered && !isDragging) goTo((current + 1) % TOTAL); }}, 3000);
-  carousel.addEventListener('mouseenter', () => isHovered = true);
-  carousel.addEventListener('mouseleave', () => {{ isHovered = false; isDragging = false; carousel.classList.remove('dragging'); }});
-  carousel.addEventListener('mousedown', (e) => {{ isDragging = true; startX = e.pageX - carousel.offsetLeft; scrollLeft = carousel.scrollLeft; carousel.classList.add('dragging'); }});
-  carousel.addEventListener('mouseup', (e) => {{
-    if (isDragging) {{
-      const moved = (e.pageX - carousel.offsetLeft) - startX;
-      if (Math.abs(moved) > 50) goTo(moved < 0 ? Math.min(current+1,TOTAL-1) : Math.max(current-1,0));
-    }}
-    isDragging = false; carousel.classList.remove('dragging');
-  }});
-  carousel.addEventListener('mousemove', (e) => {{ if (!isDragging) return; e.preventDefault(); carousel.scrollLeft = scrollLeft - (e.pageX - carousel.offsetLeft - startX); }});
-  let touchStartX = 0;
-  carousel.addEventListener('touchstart', (e) => {{ touchStartX = e.touches[0].clientX; scrollLeft = carousel.scrollLeft; }});
-  carousel.addEventListener('touchend', (e) => {{
-    const moved = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(moved) > 50) goTo(moved < 0 ? Math.min(current+1,TOTAL-1) : Math.max(current-1,0));
-  }});
-  carousel.addEventListener('scroll', () => {{
-    const idx = Math.round(carousel.scrollLeft / CARD_WIDTH);
-    if (idx !== current) {{ current = idx; dots.forEach((d,i) => d.classList.toggle('active', i===current)); }}
-  }});
-</script>
-""", height=430, scrolling=False)
+else:
+    # Carousel Layout for 5 games
+    components.html(f"""
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+      * {{ box-sizing: border-box; margin: 0; padding: 0; font-family: 'Space Grotesk', sans-serif; }}
+      body {{ background: transparent; overflow: hidden; }}
+      .game-carousel-container {{ width: 100%; overflow-x: auto; overflow-y: hidden; padding: 1rem 0 1rem 0; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; cursor: grab; user-select: none; }}
+      .game-carousel-container.dragging {{ cursor: grabbing; scroll-behavior: auto; }}
+      .game-carousel {{ display: flex; gap: 1.5rem; padding: 0.5rem 1rem 1rem 1rem; min-width: min-content; }}
+      .game-card {{ min-width: 320px; max-width: 320px; background: #FFFFFF; border: 3px solid #B8C5B0; border-radius: 20px; padding: 1.5rem; box-shadow: 0 6px 25px rgba(107,142,111,0.15); transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease; flex-shrink: 0; }}
+      .game-card:hover {{ transform: translateY(-8px) scale(1.02); box-shadow: 0 12px 40px rgba(107,142,111,0.25); border-color: #6B8E6F; }}
+      .game-card-header {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.8rem; border-bottom: 2px solid #E8DED0; }}
+      .game-card-header h3 {{ margin: 0; font-size: 1.3rem; color: #3E5641; font-weight: 700; }}
+      .game-badge {{ padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; background: linear-gradient(135deg, #6B8E6F, #556B58); color: white; white-space: nowrap; }}
+      .game-badge.cooperative {{ background: linear-gradient(135deg, #5B8DB8, #3A6B99); }}
+      .game-badge.party {{ background: linear-gradient(135deg, #C87941, #A05A2C); }}
+      .game-stats {{ display: flex; gap: 0.8rem; margin-top: 0.8rem; }}
+      .stat-item {{ flex: 1; text-align: center; background: #F5F1E8; border-radius: 10px; padding: 0.5rem; }}
+      .stat-label {{ display: block; font-size: 0.7rem; color: #8B6F47; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin-bottom: 0.2rem; }}
+      .stat-value {{ display: block; font-size: 0.9rem; color: #3E5641; font-weight: 700; }}
+      .game-description {{ margin-top: 1rem; }}
+      .game-description p {{ margin: 0.4rem 0; font-size: 0.9rem; line-height: 1.5; color: #5D5D5D; }}
+      .game-description strong {{ color: #6B8E6F; font-size: 1rem; }}
+      .game-features {{ display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }}
+      .feature-tag {{ padding: 0.3rem 0.7rem; background: #F5F1E8; border: 1.5px solid #B8C5B0; border-radius: 15px; font-size: 0.75rem; color: #6B8E6F; font-weight: 500; }}
+      .game-carousel-container::-webkit-scrollbar {{ height: 6px; }}
+      .game-carousel-container::-webkit-scrollbar-track {{ background: #E8DED0; border-radius: 10px; }}
+      .game-carousel-container::-webkit-scrollbar-thumb {{ background: linear-gradient(90deg, #B8C5B0, #6B8E6F); border-radius: 10px; }}
+      .dots {{ display: flex; justify-content: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }}
+      .dot {{ width: 9px; height: 9px; border-radius: 50%; background: #D4CEC3; transition: background 0.3s ease, transform 0.3s ease; cursor: pointer; }}
+      .dot.active {{ background: #6B8E6F; transform: scale(1.3); }}
+    </style>
+    <div class="game-carousel-container" id="carousel">
+      <div class="game-carousel">
+        {carousel_cards_html}
+      </div>
+    </div>
+    <div class="dots" id="dots">{dots_html}</div>
+    <script>
+      const carousel = document.getElementById('carousel');
+      const dots = document.querySelectorAll('.dot');
+      const CARD_WIDTH = 320 + 24;
+      const TOTAL = {n_games};
+      let current = 0, isHovered = false, isDragging = false, startX = 0, scrollLeft = 0;
+    
+      function goTo(index) {{
+        current = index;
+        carousel.scrollTo({{ left: index * CARD_WIDTH, behavior: 'smooth' }});
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+      }}
+      setInterval(() => {{ if (!isHovered && !isDragging) goTo((current + 1) % TOTAL); }}, 3000);
+      carousel.addEventListener('mouseenter', () => isHovered = true);
+      carousel.addEventListener('mouseleave', () => {{ isHovered = false; isDragging = false; carousel.classList.remove('dragging'); }});
+      carousel.addEventListener('mousedown', (e) => {{ isDragging = true; startX = e.pageX - carousel.offsetLeft; scrollLeft = carousel.scrollLeft; carousel.classList.add('dragging'); }});
+      carousel.addEventListener('mouseup', (e) => {{
+        if (isDragging) {{
+          const moved = (e.pageX - carousel.offsetLeft) - startX;
+          if (Math.abs(moved) > 50) goTo(moved < 0 ? Math.min(current+1,TOTAL-1) : Math.max(current-1,0));
+        }}
+        isDragging = false; carousel.classList.remove('dragging');
+      }});
+      carousel.addEventListener('mousemove', (e) => {{ if (!isDragging) return; e.preventDefault(); carousel.scrollLeft = scrollLeft - (e.pageX - carousel.offsetLeft - startX); }});
+      let touchStartX = 0;
+      carousel.addEventListener('touchstart', (e) => {{ touchStartX = e.touches[0].clientX; scrollLeft = carousel.scrollLeft; }});
+      carousel.addEventListener('touchend', (e) => {{
+        const moved = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(moved) > 50) goTo(moved < 0 ? Math.min(current+1,TOTAL-1) : Math.max(current-1,0));
+      }});
+      carousel.addEventListener('scroll', () => {{
+        const idx = Math.round(carousel.scrollLeft / CARD_WIDTH);
+        if (idx !== current) {{ current = idx; dots.forEach((d,i) => d.classList.toggle('active', i===current)); }}
+      }});
+    </script>
+    """, height=490, scrolling=False)
 
 st.divider()
 
