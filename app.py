@@ -162,6 +162,8 @@ st.divider()
 st.markdown("## Explore Games")
 st.markdown("Scroll through to learn about each board game →")
 
+import json
+
 # Build carousel cards dynamically from GAME_ATTRIBUTES
 def _badge_class(cat: str) -> str:
     c = cat.lower()
@@ -178,6 +180,23 @@ for gname, gdata in GAME_ATTRIBUTES.items():
     dur_str  = f"{dur_min} min" if dur_min > 0 else "—"
     stars    = int(round(gdata.get("complexity", 0) * 5))
     stars_str = "&#9733;" * stars + "&#9734;" * (5 - stars)
+    
+    desc = gdata.get("description")
+    if not desc:
+        desc = "Discover and play this amazing board game!"
+        
+    tags_json = gdata.get("tags")
+    tags = []
+    if tags_json and isinstance(tags_json, str):
+        try:
+            tags = json.loads(tags_json)
+        except json.JSONDecodeError:
+            pass
+    elif isinstance(tags_json, list):
+        tags = tags_json
+        
+    tags_html = "".join([f'<span class="feature-tag">{tag}</span>' for tag in tags])
+
     carousel_cards_html += f"""
     <div class="game-card">
       <div class="game-card-header">
@@ -188,6 +207,10 @@ for gname, gdata in GAME_ATTRIBUTES.items():
         <div class="stat-item"><span class="stat-label">Players</span><span class="stat-value">{players}</span></div>
         <div class="stat-item"><span class="stat-label">Time</span><span class="stat-value">{dur_str}</span></div>
         <div class="stat-item"><span class="stat-label">Complexity</span><span class="stat-value">{stars_str}</span></div>
+      </div>
+      <div class="game-description">
+        <p>{desc}</p>
+        <div class="game-features">{tags_html}</div>
       </div>
     </div>"""
 
@@ -1152,8 +1175,8 @@ with col_ml:
                                     <span style="display:block; font-size:0.95rem; color:#3E5641; font-weight:700;">{players_str}</span>
                                 </div>
                                 <div style="flex:1; text-align:center; background:#F5F1E8; border-radius:10px; padding:0.5rem;">
-                                    <span style="display:block; font-size:0.7rem; color:#8B6F47; text-transform:uppercase; letter-spacing:0.5px; font-weight:600; margin-bottom:0.2rem;">Time</span>
-                                    <span style="display:block; font-size:0.95rem; color:#3E5641; font-weight:700;">{duration_str}</span>
+                                    <span style="display:block; font-size:0.7rem; color:#8B6F47; text-transform:uppercase; letter-spacing:0.5px; font-weight:600; margin-bottom:0.2rem;">Complexity</span>
+                                    <span style="display:block; font-size:0.95rem; color:#3E5641; font-weight:700;">{"★" * round(complexity * 5) + "☆" * (5 - round(complexity * 5))}</span>
                                 </div>
                             </div>
                         </div>
