@@ -1201,6 +1201,10 @@ with col_ml:
                         else:
                             badge_color = "linear-gradient(135deg,#6B8E6F,#556B58)"
 
+                        import urllib.parse
+                        bgg_url = f"https://boardgamegeek.com/geeksearch.php?action=search&q={urllib.parse.quote(game_name)}"
+                        desc = stats.get('description', 'Discover and play this amazing board game!')
+
                         st.markdown(f"""
                         <div style="
                             background: #FFFFFF;
@@ -1215,7 +1219,7 @@ with col_ml:
                                 <h3 style="margin:0; font-size:1.3rem; color:#3E5641; font-weight:700;">#{i+1}. {game_name}</h3>
                                 <span style="padding:0.3rem 0.8rem; border-radius:20px; font-size:0.8rem; font-weight:600; background:{badge_color}; color:white; white-space:nowrap;">{category}</span>
                             </div>
-                            <div style="display:flex; gap:0.8rem;">
+                            <div style="display:flex; gap:0.8rem; margin-bottom: 1rem;">
                                 <div style="flex:1; text-align:center; background:#FDF0F5; border-radius:10px; padding:0.5rem; border: 1.5px solid #F2C4D8;">
                                     <span style="display:block; font-size:0.7rem; color:#C0617A; text-transform:uppercase; letter-spacing:0.5px; font-weight:600; margin-bottom:0.2rem;">Match</span>
                                     <span style="display:block; font-size:0.95rem; color:#A04060; font-weight:700;">{int(match_score * 100)}%</span>
@@ -1229,6 +1233,12 @@ with col_ml:
                                     <span style="display:block; font-size:0.95rem; color:#3E5641; font-weight:700;">{"★" * round(complexity * 5) + "☆" * (5 - round(complexity * 5))}</span>
                                 </div>
                             </div>
+                            <div style="font-size: 0.9rem; line-height: 1.5; color: #5D5D5D; margin-bottom: 1.2rem;">
+                                <p>{desc}</p>
+                            </div>
+                            <a href="{bgg_url}" target="_blank" style="display:block; text-align:center; background:#E8DED0; color:#5D5D5D; padding:0.5rem; border-radius:10px; font-weight:600; font-size:0.85rem; text-decoration:none;">
+                                🔍 View on BoardGameGeek ↗
+                            </a>
                         </div>
                         """, unsafe_allow_html=True)
                                 
