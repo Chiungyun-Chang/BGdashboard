@@ -1140,11 +1140,29 @@ with col_ml:
                         complexity = stats.get('complexity', 0)
                         
                         st.markdown(f"""
-                        <div style="padding:15px; border-radius:10px; border:1px solid #ddd; margin-bottom:10px; background-color: #f8f9fa;">
-                            <h3 style="margin:0; color: #1E88E5;">#{i+1}. {game_name}</h3>
-                            <p style="margin:5px 0 0 0; color: #555;">
-                                <b>Match Score:</b> {int(match_score * 100)}% | <b>Category:</b> {category} | <b>Complexity:</b> {int(complexity * 100)}%
-                            </p>
+                        <div style="
+                            background: #FFFFFF;
+                            border: 3px solid #B8C5B0;
+                            border-radius: 20px;
+                            padding: 1.5rem;
+                            margin-bottom: 1rem;
+                            box-shadow: 0 6px 25px rgba(107,142,111,0.15);
+                            transition: all 0.3s ease;
+                        ">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem; padding-bottom:0.8rem; border-bottom:2px solid #E8DED0;">
+                                <h3 style="margin:0; font-size:1.3rem; color:#3E5641; font-weight:700;">#{i+1}. {game_name}</h3>
+                                <span style="padding:0.3rem 0.8rem; border-radius:20px; font-size:0.8rem; font-weight:600; background:linear-gradient(135deg,#6B8E6F,#556B58); color:white; white-space:nowrap;">{category}</span>
+                            </div>
+                            <div style="display:flex; gap:1rem;">
+                                <div style="flex:1; text-align:center; background:#F5F1E8; border-radius:10px; padding:0.5rem;">
+                                    <span style="display:block; font-size:0.7rem; color:#8B6F47; text-transform:uppercase; letter-spacing:0.5px; font-weight:600; margin-bottom:0.2rem;">Match</span>
+                                    <span style="display:block; font-size:0.95rem; color:#3E5641; font-weight:700;">{int(match_score * 100)}%</span>
+                                </div>
+                                <div style="flex:1; text-align:center; background:#F5F1E8; border-radius:10px; padding:0.5rem;">
+                                    <span style="display:block; font-size:0.7rem; color:#8B6F47; text-transform:uppercase; letter-spacing:0.5px; font-weight:600; margin-bottom:0.2rem;">Complexity</span>
+                                    <span style="display:block; font-size:0.95rem; color:#3E5641; font-weight:700;">{"★" * round(complexity * 5) + "☆" * (5 - round(complexity * 5))}</span>
+                                </div>
+                            </div>
                         </div>
                         """, unsafe_allow_html=True)
                                 
