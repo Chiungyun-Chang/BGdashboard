@@ -17,7 +17,6 @@ import plotly.graph_objects as go
 from db_manager import get_player_history, get_game_attributes, insert_match_result, delete_match_result, update_match_result, delete_player, get_top_games, get_top_players_for_game, get_recent_activity
 from recommender import Recommender
 
-st.cache_data.clear() # Temporarily clear cache
 
 # -----------------------------------------------------------------------------
 # Setup
