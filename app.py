@@ -24,25 +24,13 @@ from recommender import Recommender
 st.set_page_config(page_title="BoardGame Recommender", layout="wide", initial_sidebar_state="collapsed")
 # Banner header
 st.markdown("""
-<div class="header-banner">
-    <div class="banner-content">
-        <div class="banner-left">
-            <div class="banner-text">
-                <h1 class="banner-title">Board Game Recommender</h1>
-                <p class="banner-subtitle">Discover the perfect board game for your play style</p>
-            </div>
-        </div>
-        <div class="dice-container-topright">
-            <div class="dice">
-                <div class="face front">⚀</div>
-                <div class="face back">⚅</div>
-                <div class="face right">⚁</div>
-                <div class="face left">⚄</div>
-                <div class="face top">⚂</div>
-                <div class="face bottom">⚃</div>
-            </div>
-        </div>
+<div class="hero-banner">
+    <div class="hero-dots top-dots"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">BOARDGAME</h1>
+        <h2 class="hero-subtitle">DASHBOARD</h2>
     </div>
+    <div class="hero-dots bottom-dots"></div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -354,34 +342,103 @@ col_data, col_ml = st.columns([1, 1])
 # Custom CSS 
 st.markdown("""
 <style>
-    /* Banner Header CSS */
-    .header-banner {
+    /* Hero Banner CSS */
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Oswald:wght@500;600;700&display=swap');
+
+    .hero-banner {
+        position: relative;
         width: 100%;
+        min-height: 220px;
+        background-color: #2b4c3e;
+        background-image: 
+            radial-gradient(ellipse at top left, rgba(255,255,255,0.03) 0%, transparent 40%),
+            radial-gradient(ellipse at bottom right, rgba(0,0,0,0.2) 0%, transparent 60%);
+        border-radius: 12px;
+        overflow: hidden;
         margin-top: 1rem;
         margin-bottom: 2rem;
-    }
-    .banner-content {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        width: 100%;
+        padding: 40px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
     }
-    .banner-left {
+
+    /* Create the background leaf/shadow shapes using pseudo-elements */
+    .hero-banner::before, .hero-banner::after {
+        content: '';
+        position: absolute;
+        background-color: #243a2e;
+        border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+        transform: rotate(45deg);
+        z-index: 1;
+        opacity: 0.8;
+    }
+    
+    .hero-banner::before {
+        width: 300px;
+        height: 300px;
+        top: -150px;
+        right: 15%;
+    }
+    
+    .hero-banner::after {
+        width: 450px;
+        height: 450px;
+        bottom: -250px;
+        left: 25%;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
         display: flex;
         flex-direction: column;
+        text-transform: uppercase;
+        margin-left: 20px;
     }
-    .banner-title {
+    
+    .hero-title {
+        font-family: 'Playfair Display', serif;
+        font-weight: 800;
+        font-size: 4.5rem !important;
+        color: #f7f6f0 !important;
         margin: 0 !important;
         padding: 0 !important;
-        font-family: 'Space Grotesk', sans-serif;
-        font-weight: 700;
-        color: #2D3748;
+        line-height: 1.1 !important;
+        letter-spacing: -1px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
     }
-    .banner-subtitle {
-        margin: 0.3rem 0 0 0 !important;
-        color: #718096;
-        font-size: 1.05rem;
-        font-weight: 400;
+    
+    .hero-subtitle {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 600;
+        font-size: 2.5rem !important;
+        color: #ead177 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1 !important;
+        letter-spacing: 1px;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .hero-dots {
+        position: absolute;
+        width: 80px;
+        height: 40px;
+        background-image: radial-gradient(#fff 2px, transparent 2px);
+        background-size: 15px 15px;
+        opacity: 0.6;
+        z-index: 2;
+    }
+
+    .top-dots {
+        top: 20px;
+        right: 30%;
+    }
+
+    .bottom-dots {
+        bottom: 20px;
+        right: 20px;
     }
 
     /* Import Space Grotesk font */
