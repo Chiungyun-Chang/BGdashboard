@@ -14,7 +14,7 @@ import streamlit as st
 import pandas as pd
 import streamlit.components.v1 as components
 import plotly.graph_objects as go
-from db_manager import get_player_history, get_game_attributes, insert_match_result, delete_match_result, update_match_result, delete_player, get_top_games, get_top_players_for_game, get_recent_activity
+from db_manager import fetch_player_logs, fetch_boardgame_stats, record_match_outcome, remove_match_outcome, edit_match_outcome, delete_player, fetch_popular_titles, fetch_champions_for_title, fetch_latest_events
 from recommender import Recommender
 
 
@@ -34,7 +34,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-GAME_ATTRIBUTES = get_game_attributes()
+GAME_ATTRIBUTES = fetch_boardgame_stats()
 available_games = list(GAME_ATTRIBUTES.keys())
 
 # Player count lookup (not stored in DB, defined here for display)
@@ -83,29 +83,29 @@ dash_col1, dash_col2 = st.columns([1, 1])
 with dash_col1:
     st.markdown("### 🔥 Most Popular Game")
     # Get just the #1 most played game
-    top_games = get_top_games(1)
+    top_games = fetch_popular_titles(1)
     if not top_games:
         st.info("No games played yet.")
     else:
         top_game = top_games[0]
-        st.markdown(f"#### **{top_game['game_name']}** (*{top_game['play_count']} total plays*)")
+        st.markdown(f"#### **{top_game['game_name']}** (*{top_game['matches_played']} total plays*)")
         
         st.markdown("🏆 **Top Champions:**")
-        top_players = get_top_players_for_game(top_game['game_id'], 3)
+        top_players = fetch_champions_for_title(top_game['game_id'], 3)
         if not top_players:
             st.write("  No winners recorded yet.")
         else:
             # Pad the list to 3 for the podium
             while len(top_players) < 3:
-                top_players.append({"player_name": "-", "wins": 0, "highest_score": None})
+                top_players.append({"player_name": "-", "victory_count": 0, "peak_score": None})
             
             p1 = top_players[0]
             p2 = top_players[1]
             p3 = top_players[2]
             
-            s1 = f"<br>Best Score: {p1['highest_score']}" if p1['highest_score'] is not None else ""
-            s2 = f"<br>Best Score: {p2['highest_score']}" if p2['highest_score'] is not None else ""
-            s3 = f"<br>Best Score: {p3['highest_score']}" if p3['highest_score'] is not None else ""
+            s1 = f"<br>Best Score: {p1['peak_score']}" if p1['peak_score'] is not None else ""
+            s2 = f"<br>Best Score: {p2['peak_score']}" if p2['peak_score'] is not None else ""
+            s3 = f"<br>Best Score: {p3['peak_score']}" if p3['peak_score'] is not None else ""
             
             # Secure against XSS injections from user-generated player names
             name1 = html.escape(str(p1['player_name']))
@@ -119,21 +119,21 @@ with dash_col1:
                     <div class="podium-box podium-2">
                         <div class="podium-rank">🥈</div>
                     </div>
-                    <div class="podium-stats">Win {p2['wins']} Times{s2}</div>
+                    <div class="podium-stats">Win {p2['victory_count']} Times{s2}</div>
                 </div>
                 <div class="podium-column">
                     <div class="podium-name-top">{name1}</div>
                     <div class="podium-box podium-1">
                         <div class="podium-rank">🥇</div>
                     </div>
-                    <div class="podium-stats">Win {p1['wins']} Times{s1}</div>
+                    <div class="podium-stats">Win {p1['victory_count']} Times{s1}</div>
                 </div>
                 <div class="podium-column">
                     <div class="podium-name-top">{name3}</div>
                     <div class="podium-box podium-3">
                         <div class="podium-rank">🥉</div>
                     </div>
-                    <div class="podium-stats">Win {p3['wins']} Times{s3}</div>
+                    <div class="podium-stats">Win {p3['victory_count']} Times{s3}</div>
                 </div>
             </div>
             """
@@ -141,7 +141,7 @@ with dash_col1:
 
 with dash_col2:
     st.markdown("### 📡 Recent Activity Feed")
-    recent = get_recent_activity(5)
+    recent = fetch_latest_events(5)
     if not recent:
         st.info("No activity yet.")
     else:
@@ -1037,7 +1037,7 @@ st.markdown("""
 # -----------------------------------------------------------------------------
 # Data Loading & ML Engine Initialization (Optimized)
 # -----------------------------------------------------------------------------
-history_df = get_player_history() # Cached
+history_df = fetch_player_logs() # Cached
 rec_engine = None
 existing_players = []
 if not history_df.empty:
@@ -1071,7 +1071,7 @@ with col_data:
     # Display the user's top 3 best games (highest win count, or best score)
     st.markdown(f"### Profile for **{current_player}**")
 
-    player_history_df = get_player_history(current_player)
+    player_history_df = fetch_player_logs(current_player)
     
     if player_history_df.empty:
         st.info("No play history found.")
@@ -1081,7 +1081,7 @@ with col_data:
         
         st.markdown("🏅 **Personal Best Games**")
         if wins_df.empty:
-            # No wins, just show highest scores
+            # No victory_count, just show highest scores
             best_scores = player_history_df.dropna(subset=['score']).sort_values('score', ascending=False)
             if best_scores.empty:
                 st.write("Keep playing to earn your first win!")
@@ -1091,9 +1091,9 @@ with col_data:
                     st.markdown(f"- **{row['game_name']}** (Score: *{row['score']}*)")
         else:
             # Show top 3 by win count
-            win_counts = wins_df.groupby('game_name').size().reset_index(name='wins').sort_values('wins', ascending=False).head(3)
+            win_counts = wins_df.groupby('game_name').size().reset_index(name='victory_count').sort_values('victory_count', ascending=False).head(3)
             for _, row in win_counts.iterrows():
-                st.markdown(f"- **{row['game_name']} — *Win: {row['wins']}* 👑**")
+                st.markdown(f"- **{row['game_name']} — *Win: {row['victory_count']}* 👑**")
 
         # --- Personality Analysis (Moved to Profile) ---
         if rec_engine:
@@ -1200,7 +1200,7 @@ with col_data:
                     except ValueError:
                         st.error("Score must be a number or left empty.")
                         st.stop()
-                if insert_match_result(current_player, new_game, parsed_score, new_is_winner):
+                if record_match_outcome(current_player, new_game, parsed_score, new_is_winner):
                     st.success(f"Successfully added {new_game} to history!")
                     st.rerun()
                 else:
@@ -1238,12 +1238,12 @@ with col_data:
                         except ValueError:
                             st.error("Score must be a number.")
                             st.stop()
-                    if update_match_result(selected_row['history_id'], parsed_edit_score, edit_is_winner):
+                    if edit_match_outcome(selected_row['history_id'], parsed_edit_score, edit_is_winner):
                         st.success("Successfully updated record!")
                         st.rerun()
             with edit_col2:
                 if st.button("🗑 Delete Record", key=f"delete_{selected_row['history_id']}"):
-                    if delete_match_result(selected_row['history_id']):
+                    if remove_match_outcome(selected_row['history_id']):
                         st.success("Successfully deleted record!")
                         st.rerun()
 

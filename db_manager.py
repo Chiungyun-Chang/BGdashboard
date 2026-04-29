@@ -42,7 +42,7 @@ def get_db_connection():
 # ── Game Attributes ────────────────────────────────────────────────────────────
 
 @st.cache_data(ttl=3600)
-def get_game_attributes():
+def fetch_boardgame_stats():
     """
     Retrieves all games from the `games` table and formats them into
     the nested dictionary expected by the recommender system.
@@ -82,7 +82,7 @@ def get_game_attributes():
 # ── Player History ─────────────────────────────────────────────────────────────
 
 @st.cache_data(ttl=600)
-def get_player_history(player_name=None):
+def fetch_player_logs(player_name=None):
     """
     Retrieves match history via JOIN across players, games, player_history.
     Returns a pandas DataFrame.
@@ -136,7 +136,7 @@ def get_player_history(player_name=None):
             connection.close()
 
 @st.cache_data(ttl=600)
-def get_top_games(limit=3):
+def fetch_popular_titles(limit=3):
     """Returns the most played games across all players."""
     connection = get_db_connection()
     if not connection:
@@ -144,11 +144,11 @@ def get_top_games(limit=3):
 
     try:
         query = """
-            SELECT g.game_id, g.name as game_name, COUNT(ph.history_id) as play_count
+            SELECT g.game_id, g.name as game_name, COUNT(ph.history_id) as matches_played
             FROM player_history ph
             JOIN games g ON ph.game_id = g.game_id
             GROUP BY g.game_id, g.name
-            ORDER BY play_count DESC
+            ORDER BY matches_played DESC
             LIMIT %s
         """
         cursor = connection.cursor(dictionary=True)
@@ -163,7 +163,7 @@ def get_top_games(limit=3):
             connection.close()
             
 @st.cache_data(ttl=600)
-def get_recent_activity(limit=5):
+def fetch_latest_events(limit=5):
     """Returns the most recent matches played across all players."""
     connection = get_db_connection()
     if not connection:
@@ -208,7 +208,7 @@ def get_recent_activity(limit=5):
 
 # ── CRUD Operations ────────────────────────────────────────────────────────────
 
-def insert_match_result(player_name, game_name, score, is_winner):
+def record_match_outcome(player_name, game_name, score, is_winner):
     """Inserts a new match record into the database."""
     connection = get_db_connection()
     if not connection:
@@ -255,7 +255,7 @@ def insert_match_result(player_name, game_name, score, is_winner):
             connection.close()
 
 
-def update_match_result(history_id, new_score, new_is_winner):
+def edit_match_outcome(history_id, new_score, new_is_winner):
     """Updates an existing match record."""
     connection = get_db_connection()
     if not connection:
@@ -282,7 +282,7 @@ def update_match_result(history_id, new_score, new_is_winner):
             connection.close()
 
 
-def delete_match_result(history_id):
+def remove_match_outcome(history_id):
     """Deletes a match record from the database."""
     connection = get_db_connection()
     if not connection:
@@ -338,7 +338,7 @@ def delete_player(player_name):
             connection.close()
 
 
-def get_top_players_for_game(game_id, limit=3):
+def fetch_champions_for_title(game_id, limit=3):
     """Returns the top players for a specific game based on win count (or score if win count ties)."""
     connection = get_db_connection()
     if not connection:
@@ -346,12 +346,12 @@ def get_top_players_for_game(game_id, limit=3):
         
     try:
         query = """
-            SELECT p.player_name, COUNT(ph.history_id) as wins, MAX(ph.score) as highest_score
+            SELECT p.player_name, COUNT(ph.history_id) as victory_count, MAX(ph.score) as peak_score
             FROM player_history ph
             JOIN players p ON ph.player_id = p.player_id
             WHERE ph.game_id = %s AND ph.is_winner = 1
             GROUP BY p.player_id
-            ORDER BY wins DESC, highest_score DESC
+            ORDER BY victory_count DESC, peak_score DESC
             LIMIT %s
         """
         cursor = connection.cursor(dictionary=True)

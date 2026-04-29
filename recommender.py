@@ -181,7 +181,7 @@ class Recommender:
                     "complexity": "Technical mastery"
                 }
                 sec_desc = sec_titles.get(secondary_feature, "versatility")
-                result["desc"] += f" Furthermore, your profile shows strong **{sec_desc}**."
+                result["desc"] += f" Furthermore, your profile shows strong <strong>{sec_desc}</strong>."
             
             return result
 
