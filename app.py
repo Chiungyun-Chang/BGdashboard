@@ -22,17 +22,25 @@ from recommender import Recommender
 # Setup
 # -----------------------------------------------------------------------------
 st.set_page_config(page_title="BoardGame Recommender", layout="wide", initial_sidebar_state="collapsed")
+# Banner header
 st.markdown("""
-<div style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 1rem; margin-bottom: 2rem;">
-    <h1 style="margin: 0 !important; padding: 0 !important;">BoardGame Recommender</h1>
-    <div class="dice-container-topright">
-        <div class="dice">
-            <div class="face front">⚀</div>
-            <div class="face back">⚅</div>
-            <div class="face right">⚁</div>
-            <div class="face left">⚄</div>
-            <div class="face top">⚂</div>
-            <div class="face bottom">⚃</div>
+<div class="header-banner">
+    <div class="banner-content">
+        <div class="banner-left">
+            <div class="banner-text">
+                <h1 class="banner-title">Board Game Recommender</h1>
+                <p class="banner-subtitle">Discover the perfect board game for your play style</p>
+            </div>
+        </div>
+        <div class="dice-container-topright">
+            <div class="dice">
+                <div class="face front">⚀</div>
+                <div class="face back">⚅</div>
+                <div class="face right">⚁</div>
+                <div class="face left">⚄</div>
+                <div class="face top">⚂</div>
+                <div class="face bottom">⚃</div>
+            </div>
         </div>
     </div>
 </div>
@@ -51,7 +59,7 @@ PLAYER_COUNT = {
     "Arkham Horror": "1-6", "Wingspan": "1-5", "Pandemic Legacy: Season 1": "2-4",
     "Twilight Imperium: Fourth Edition": "3-6", "7 Wonders Duel": "2",
     "Root": "2-4", "Blood Rage": "2-4", "Scythe": "1-5", "Brass: Birmingham": "2-4",
-    "Ticket to Ride": "2-5",
+    "Ticket to Ride": "2-5", "Gloomhaven": "1-4",
 }
 
 # -----------------------------------------------------------------------------
@@ -346,6 +354,36 @@ col_data, col_ml = st.columns([1, 1])
 # Custom CSS 
 st.markdown("""
 <style>
+    /* Banner Header CSS */
+    .header-banner {
+        width: 100%;
+        margin-top: 1rem;
+        margin-bottom: 2rem;
+    }
+    .banner-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+    .banner-left {
+        display: flex;
+        flex-direction: column;
+    }
+    .banner-title {
+        margin: 0 !important;
+        padding: 0 !important;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        color: #2D3748;
+    }
+    .banner-subtitle {
+        margin: 0.3rem 0 0 0 !important;
+        color: #718096;
+        font-size: 1.05rem;
+        font-weight: 400;
+    }
+
     /* Import Space Grotesk font */
     @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
     
