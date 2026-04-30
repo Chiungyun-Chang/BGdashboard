@@ -1151,7 +1151,7 @@ with col_data:
                 t_status = traits.get('status', 'A mysterious figure in history.')
                 t_quote = traits.get('quote', '"Success is not final, failure is not fatal."')
                 
-                st.success("Based on your tracking data, here is your analysis:")
+                st.markdown('<p style="color:#2b4c3e !important; font-weight:600; font-size:1.05rem; margin-bottom:8px;">Based on your tracking data, here is your analysis:</p>', unsafe_allow_html=True)
                 
                 # --- Radar Chart (Hexagon - 6 Attributes) ---
                 all_metrics = rec_engine.get_player_profile_metrics(current_player)
@@ -1189,7 +1189,18 @@ with col_data:
                 ))
                 fig.update_layout(
                     polar=dict(
-                        radialaxis=dict(visible=True, range=[0, 1], showticklabels=False),
+                        radialaxis=dict(
+                            visible=True,
+                            range=[0, 1],
+                            showticklabels=False,
+                            gridcolor='rgba(255,255,255,0.3)',
+                            linecolor='rgba(255,255,255,0.3)'
+                        ),
+                        angularaxis=dict(
+                            tickfont=dict(color='#FFFFFF', size=12),
+                            gridcolor='rgba(255,255,255,0.3)',
+                            linecolor='rgba(255,255,255,0.3)'
+                        ),
                         bgcolor='rgba(0,0,0,0)'
                     ),
                     showlegend=False,
@@ -1201,13 +1212,13 @@ with col_data:
                 st.plotly_chart(fig, use_container_width=True, config={'staticPlot': True})
 
                 st.markdown(f"""
-                <div style="padding:15px; border-radius:12px; border-left: 5px solid #FFD700; background-color: #FFFDF0; margin-bottom:10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
-                    <h3 style="margin:0 0 10px 0; color: #D4AF37;">🌟 {t_title}</h3>
-                    <p style="margin:0 0 10px 0; color: #5C4033; font-size: 1.05rem;">{t_desc}</p>
-                    <div style="padding-top: 10px; border-top: 1px dashed #E0D3A8;">
-                        <p style="margin:0 0 5px 0; color: #3E5641; font-weight: 600;">Historical Match: {t_person}</p>
-                        <p style="margin:0 0 5px 0; color: #5C4033; font-size: 0.95rem;"><i>{t_status}</i></p>
-                        <p style="margin:0; color: #5C4033; font-style: italic; font-weight: 500;">{t_quote}</p>
+                <div style="padding:1.5rem; border-radius:18px; border: 2.5px solid #B8C5B0; background-color: #FFFFFF; margin-bottom:10px; box-shadow: 0 4px 15px rgba(107,142,111,0.12);">
+                    <h3 style="margin:0 0 10px 0; color: #2b4c3e; font-size:1.5rem; font-weight:700;">{t_title}</h3>
+                    <p style="margin:0 0 10px 0; color: #5D5D5D; font-size: 0.95rem; line-height:1.6;">{t_desc}</p>
+                    <div style="padding-top: 10px; border-top: 2px solid #E8DED0;">
+                        <p style="margin:0 0 5px 0; color: #2b4c3e; font-weight: 600; font-size:0.95rem;">Historical Match: {t_person}</p>
+                        <p style="margin:0 0 5px 0; color: #5D5D5D; font-size: 0.9rem;"><i>{t_status}</i></p>
+                        <p style="margin:0; color: #5D5D5D; font-style: italic; font-size:0.9rem;">{t_quote}</p>
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
