@@ -781,8 +781,21 @@ st.markdown("""
     .stSelectbox [data-baseweb="select"] {
         background-color: #FFFFFF !important;
     }
+    /* Dropdown selected text and option list - dark brown matching Explore Games Players label */
     .stSelectbox [data-baseweb="select"] span,
-    .stSelectbox [data-baseweb="select"] div {
+    .stSelectbox [data-baseweb="select"] div,
+    .stSelectbox [data-baseweb="select"] input,
+    [data-baseweb="popover"] li span,
+    [data-baseweb="popover"] li div,
+    [data-baseweb="popover"] [role="option"] span,
+    [data-baseweb="popover"] [role="option"] div {
+        color: #8B6F47 !important;
+    }
+    /* Rec card specific overrides */
+    .rec-game-name {
+        color: #2b4c3e !important;
+    }
+    .rec-desc, .rec-desc p, .rec-desc div {
         color: #2b4c3e !important;
     }
     
@@ -1342,7 +1355,7 @@ with col_ml:
                             transition: all 0.3s ease;
                         ">
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem; padding-bottom:0.8rem; border-bottom:2px solid #E8DED0;">
-                                <h3 style="margin:0; font-size:1.3rem; color:#2b4c3e; font-weight:700;">#{i+1}. {game_name}</h3>
+                                <h3 class="rec-game-name" style="margin:0; font-size:1.3rem; font-weight:700;">#{i+1}. {game_name}</h3>
                                 <span style="padding:0.3rem 0.8rem; border-radius:20px; font-size:0.8rem; font-weight:600; background:{badge_color}; color:white; white-space:nowrap;">{category}</span>
                             </div>
                             <div style="display:flex; gap:0.8rem; margin-bottom: 1rem;">
@@ -1359,7 +1372,7 @@ with col_ml:
                                     <span style="display:block; font-size:0.95rem; color:#3E5641; font-weight:700;">{"★" * round(complexity * 5) + "☆" * (5 - round(complexity * 5))}</span>
                                 </div>
                             </div>
-                            <div style="font-size: 0.9rem; line-height: 1.5; color: #2b4c3e;">
+                            <div class="rec-desc" style="font-size: 0.9rem; line-height: 1.5;">
                                 <p>{desc}</p>
                             </div>
                         </div>
