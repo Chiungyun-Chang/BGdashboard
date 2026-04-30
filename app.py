@@ -30,6 +30,16 @@ st.markdown("""
         <h1 class="hero-title">BOARDGAME</h1>
         <h2 class="hero-subtitle">DASHBOARD</h2>
     </div>
+    <div class="dice-container-topright" style="position: absolute; top: 20px; right: 40px;">
+        <div class="dice">
+            <div class="face front">1</div>
+            <div class="face back">6</div>
+            <div class="face right">3</div>
+            <div class="face left">4</div>
+            <div class="face top">5</div>
+            <div class="face bottom">2</div>
+        </div>
+    </div>
     <div class="hero-dots bottom-dots"></div>
 </div>
 """, unsafe_allow_html=True)
@@ -770,7 +780,10 @@ st.markdown("""
     /*dropdown box */
     .stSelectbox [data-baseweb="select"] {
         background-color: #FFFFFF !important;
- color: #2b4c3e !important;
+    }
+    .stSelectbox [data-baseweb="select"] span,
+    .stSelectbox [data-baseweb="select"] div {
+        color: #2b4c3e !important;
     }
     
     /*make sure all backgrounds are cream */
@@ -1177,11 +1190,11 @@ with col_data:
                 st.markdown(f"""
                 <div style="padding:15px; border-radius:12px; border-left: 5px solid #FFD700; background-color: #FFFDF0; margin-bottom:10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
                     <h3 style="margin:0 0 10px 0; color: #D4AF37;">🌟 {t_title}</h3>
-                    <p style="margin:0 0 10px 0; color: #555; font-size: 1.05rem;">{t_desc}</p>
+                    <p style="margin:0 0 10px 0; color: #5C4033; font-size: 1.05rem;">{t_desc}</p>
                     <div style="padding-top: 10px; border-top: 1px dashed #E0D3A8;">
                         <p style="margin:0 0 5px 0; color: #3E5641; font-weight: 600;">Historical Match: {t_person}</p>
-                        <p style="margin:0 0 5px 0; color: #777; font-size: 0.95rem;"><i>{t_status}</i></p>
-                        <p style="margin:0; color: #A67C5D; font-style: italic; font-weight: 500;">{t_quote}</p>
+                        <p style="margin:0 0 5px 0; color: #5C4033; font-size: 0.95rem;"><i>{t_status}</i></p>
+                        <p style="margin:0; color: #5C4033; font-style: italic; font-weight: 500;">{t_quote}</p>
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
@@ -1329,7 +1342,7 @@ with col_ml:
                             transition: all 0.3s ease;
                         ">
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem; padding-bottom:0.8rem; border-bottom:2px solid #E8DED0;">
-                                <h3 style="margin:0; font-size:1.3rem; color:#3E5641; font-weight:700;">#{i+1}. {game_name}</h3>
+                                <h3 style="margin:0; font-size:1.3rem; color:#2b4c3e; font-weight:700;">#{i+1}. {game_name}</h3>
                                 <span style="padding:0.3rem 0.8rem; border-radius:20px; font-size:0.8rem; font-weight:600; background:{badge_color}; color:white; white-space:nowrap;">{category}</span>
                             </div>
                             <div style="display:flex; gap:0.8rem; margin-bottom: 1rem;">
@@ -1346,7 +1359,7 @@ with col_ml:
                                     <span style="display:block; font-size:0.95rem; color:#3E5641; font-weight:700;">{"★" * round(complexity * 5) + "☆" * (5 - round(complexity * 5))}</span>
                                 </div>
                             </div>
-                            <div style="font-size: 0.9rem; line-height: 1.5; color: #5D5D5D;">
+                            <div style="font-size: 0.9rem; line-height: 1.5; color: #2b4c3e;">
                                 <p>{desc}</p>
                             </div>
                         </div>
