@@ -54,7 +54,21 @@ For gameplay mechanics (Strategy, Luck, Negotiation, Deduction, Deck Building, C
 
 ---
 
-## 3. Example Pipeline Output
+## 3. Manual Overrides
+
+Some games have been manually adjusted or added directly to the database, bypassing the BGG pipeline above. These are flagged here for traceability.
+
+| Game | Field | Original | Override | Reason |
+|------|-------|----------|----------|--------|
+| Betrayal at House on the Hill | `luck` | 0.6 | **0.8** | Game is more luck-driven than BGG tags suggest; needed to trigger Fortune's Favorite type |
+| Betrayal at House on the Hill | `cooperation` | 0.7 | **0.3** | Pre-haunt phase is mostly individual exploration, not true cooperation |
+| Gloomhaven *(new)* | all | — | **manual** | Added directly; `complexity=1.0` as it is the heaviest game in the hobby. `strategy=0.5`, `cooperation=0.4`, `deduction=0.4`, `luck=0.1` |
+
+> **Note**: All other games in the database were generated using the BGG pipeline formulas described in Section 2.
+
+---
+
+## 4. Example Pipeline Output
 
 ```json
 [INPUT] Raw BGG Data:

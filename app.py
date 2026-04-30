@@ -77,11 +77,11 @@ st.sidebar.markdown("---")
 # -----------------------------------------------------------------------------
 # Community Dashboard
 # -----------------------------------------------------------------------------
-st.markdown("## 🌍 Community Dashboard")
+st.markdown("## Community Dashboard")
 dash_col1, dash_col2 = st.columns([1, 1])
 
 with dash_col1:
-    st.markdown("### 🔥 Most Popular Game")
+    st.markdown("### Most Popular Game")
     # Get just the #1 most played game
     top_games = fetch_popular_titles(1)
     if not top_games:
@@ -90,7 +90,7 @@ with dash_col1:
         top_game = top_games[0]
         st.markdown(f"#### **{top_game['game_name']}** (*{top_game['matches_played']} total plays*)")
         
-        st.markdown("🏆 **Top Champions:**")
+        st.markdown(" **Top Champions:**")
         top_players = fetch_champions_for_title(top_game['game_id'], 3)
         if not top_players:
             st.write("  No winners recorded yet.")
@@ -140,7 +140,7 @@ with dash_col1:
             st.markdown(podium_html, unsafe_allow_html=True)
 
 with dash_col2:
-    st.markdown("### 📡 Recent Activity Feed")
+    st.markdown("### Recent Activity Feed")
     recent = fetch_latest_events(5)
     if not recent:
         st.info("No activity yet.")
@@ -148,10 +148,10 @@ with dash_col2:
         for row in recent:
             # Map SQL tinyint to boolean for the check
             is_win = bool(row['is_winner'])
-            result = "🏆 Won" if is_win else "Played"
+            result = " Won" if is_win else "Played"
             # Format score if exists
             score_text = f" (Score: {int(row['score'])})" if row['score'] is not None else ""
-            st.markdown(f"⏱️ *{row['played_at']}* | **{row['player_name']}** {result} **{row['game_name']}**{score_text}")
+            st.markdown(f"*{row['played_at']}* | **{row['player_name']}** {result} **{row['game_name']}**{score_text}")
 
 st.divider()
 
@@ -398,19 +398,20 @@ st.markdown("""
     }
     
     .hero-title {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Space Grotesk', sans-serif;
         font-weight: 800;
         font-size: 4.5rem !important;
-        color: #f7f6f0 !important;
+        color: #FFFFFF !important;
+
         margin: 0 !important;
         padding: 0 !important;
         line-height: 1.1 !important;
         letter-spacing: -1px;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        
     }
     
     .hero-subtitle {
-        font-family: 'Oswald', sans-serif;
+        font-family: 'Space Grotesk', sans-serif;
         font-weight: 600;
         font-size: 2.5rem !important;
         color: #ead177 !important;
@@ -446,13 +447,13 @@ st.markdown("""
     
     /* Main app styling nude */
     .main {
-        background-color: #F5F1E8;
+        background-color: #2b4c3e;
         font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     
     /* streamlit's default white background override */
     .stApp {
-        background-color: #F5F1E8;
+        background-color: #2b4c3e;
     }
     
     /* headers */
@@ -472,7 +473,7 @@ st.markdown("""
         font-family: 'Space Grotesk', sans-serif !important;
         font-weight: 600 !important;
         font-size: 2.2rem !important;
-        color: #3E5641 !important;
+        color: #E8DED0 !important;
         margin-top: 1.5rem !important;
         margin-bottom: 1rem !important;
         letter-spacing: -0.5px !important;
@@ -482,7 +483,7 @@ st.markdown("""
         font-family: 'Space Grotesk', sans-serif !important;
         font-weight: 600 !important;
         font-size: 1.6rem !important;
-        color: #556B58 !important;
+        color: #D4CEC3 !important;
         margin-top: 1rem !important;
         letter-spacing: -0.3px !important;
     }
@@ -491,14 +492,14 @@ st.markdown("""
         font-family: 'Space Grotesk', sans-serif !important;
         font-weight: 500 !important;
         font-size: 1.3rem !important;
-        color: #6B8E6F !important;
+        color: #A5B59D !important;
     }
     
     /* regular text */
     p, .stMarkdown, label, div {
         font-family: 'Space Grotesk', sans-serif !important;
         font-size: 1.1rem !important;
-        color: #3E3E3E !important;
+        color: #F5F1E8 !important;
         line-height: 1.7 !important;
     }
     
@@ -509,19 +510,21 @@ st.markdown("""
         font-family: 'Space Grotesk', sans-serif !important;
         font-size: 1.05rem !important;
         background-color: #FFFFFF !important;
-        border: 2.5px solid #B8C5B0 !important;
+ color: #2b4c3e !important;
+        border: 2.5px solid #6B8E6F !important;
         border-radius: 12px !important;
         padding: 0.8rem !important;
         transition: all 0.3s ease !important;
-        color: #3E3E3E !important;
+        color: #F5F1E8 !important;
     }
     
     .stTextInput > div > div > input:focus,
     .stNumberInput > div > div > input:focus,
     .stSelectbox > div > div > select:focus {
-        border-color: #6B8E6F !important;
+        border-color: #A5B59D !important;
         box-shadow: 0 0 0 4px rgba(107, 142, 111, 0.15) !important;
         background-color: #FFFFFF !important;
+ color: #2b4c3e !important;
     }
     
     /* buttons = sage green */
@@ -531,6 +534,7 @@ st.markdown("""
         font-weight: 600 !important;
         background: linear-gradient(135deg, #B8C5B0 0%, #A5B59D 100%) !important;
         color: #FFFFFF !important;
+
         border: none !important;
         border-radius: 12px !important;
         padding: 0.75rem 2rem !important;
@@ -549,6 +553,7 @@ st.markdown("""
     .stButton > button[kind="primary"] {
         background: linear-gradient(135deg, #6B8E6F 0%, #556B58 100%) !important;
         color: #FFFFFF !important;
+
         font-weight: 700 !important;
     }
     
@@ -560,7 +565,8 @@ st.markdown("""
     /* Dataframe = white with sage border */
     .stDataFrame {
         background-color: #FFFFFF !important;
-        border: 2.5px solid #B8C5B0 !important;
+ color: #2b4c3e !important;
+        border: 2.5px solid #6B8E6F !important;
         border-radius: 15px !important;
         overflow: hidden !important;
         box-shadow: 0 5px 20px rgba(107, 142, 111, 0.15) !important;
@@ -573,30 +579,35 @@ st.markdown("""
         font-size: 1.05rem !important;
         border-left: 5px solid !important;
         background-color: #FFFFFF !important;
+ color: #2b4c3e !important;
     }
     
     div[data-testid="stNotificationContentInfo"] {
         background-color: #FFFFFF !important;
-        border-left-color: #6B8E6F !important;
-        color: #3E5641 !important;
+ color: #2b4c3e !important;
+        border-left-color: #A5B59D !important;
+        color: #E8DED0 !important;
     }
     
     div[data-testid="stNotificationContentSuccess"] {
         background-color: #FFFFFF !important;
+ color: #2b4c3e !important;
         border-left-color: #5A8A5A !important;
-        color: #2D5C2D !important;
+        color: #B8C5B0 !important;
     }
     
     div[data-testid="stNotificationContentWarning"] {
         background-color: #FFFFFF !important;
+ color: #2b4c3e !important;
         border-left-color: #BC8B6A !important;
-        color: #8B6F47 !important;
+        color: #E8DED0 !important;
     }
     
     div[data-testid="stNotificationContentError"] {
         background-color: #FFFFFF !important;
+ color: #2b4c3e !important;
         border-left-color: #A67C5D !important;
-        color: #8B6F47 !important;
+        color: #E8DED0 !important;
     }
     
     /* divider=sage green */
@@ -607,7 +618,13 @@ st.markdown("""
         background: linear-gradient(90deg, transparent, #B8C5B0, transparent) !important;
     }
     
-    /* checkbox */
+    
+
+      /* Checkbox Toggle Make More Obvious */
+      div[data-testid="stToggle"] > label > div > div > div {
+          background-color: #A5B59D !important;
+      }
+      /* checkbox */
     .stCheckbox {
         font-family: 'Space Grotesk', sans-serif !important;
     }
@@ -615,7 +632,7 @@ st.markdown("""
     /* form colors */
     .stForm {
         background: #FFFFFF !important;
-        border: 2.5px solid #B8C5B0 !important;
+        border: 2.5px solid #6B8E6F !important;
         border-radius: 18px !important;
         padding: 2rem !important;
         box-shadow: 0 5px 25px rgba(107, 142, 111, 0.15) !important;
@@ -640,7 +657,7 @@ st.markdown("""
     
     .rec-card h3 {
         margin: 0 0 0.8rem 0 !important;
-        color: #6B8E6F !important;
+        color: #A5B59D !important;
         font-weight: 700 !important;
         font-size: 1.5rem !important;
     }
@@ -662,14 +679,14 @@ st.markdown("""
     
     /* spinner = sage */
     .stSpinner > div {
-        border-top-color: #6B8E6F !important;
+        border-top-color: #A5B59D !important;
     }
     
     /* metrics = sage accent */
     [data-testid="stMetricValue"] {
         font-size: 2.2rem !important;
         font-weight: 700 !important;
-        color: #6B8E6F !important;
+        color: #A5B59D !important;
         font-family: 'Space Grotesk', sans-serif !important;
     }
     
@@ -753,11 +770,12 @@ st.markdown("""
     /*dropdown box */
     .stSelectbox [data-baseweb="select"] {
         background-color: #FFFFFF !important;
+ color: #2b4c3e !important;
     }
     
     /*make sure all backgrounds are cream */
     [data-testid="stAppViewContainer"] {
-        background-color: #F5F1E8 !important;
+        background-color: #2b4c3e !important;
     }
     
     [data-testid="stHeader"] {
@@ -918,7 +936,7 @@ st.markdown("""
 .game-card-header h3 {
     margin: 0 !important;
     font-size: 1.8rem !important;
-    color: #3E5641 !important;
+    color: #E8DED0 !important;
     font-weight: 700 !important;
 }
 
@@ -1219,7 +1237,7 @@ with col_data:
             
             player_history_df_sorted = player_history_df.sort_values("played_at", ascending=False)
             record_options = {
-                f"{row['game_name']} - {row['played_at']} (Score: {row['score'] if row['score'] is not None else '-'}) {'🏆' if row['is_winner'] else ''}": row
+                f"{row['game_name']} - {row['played_at']} (Score: {row['score'] if row['score'] is not None else '-'}) {'' if row['is_winner'] else ''}": row
                 for _, row in player_history_df_sorted.iterrows()
             }
             record_to_modify = st.selectbox("Select record to modify or delete:", list(record_options.keys()))
