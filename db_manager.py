@@ -95,8 +95,8 @@ def get_play_history(player_name=None):
         base_query = """
             SELECT ph.history_id, p.player_name, g.name as game_name,
                    ph.score, ph.is_winner, ph.created_at as played_at
-            FROM player_history ph
-            JOIN players p ON ph.player_id = p.player_id
+            FROM match_records ph
+            JOIN members p ON ph.player_id = p.player_id
             JOIN games g   ON ph.game_id   = g.game_id
         """
         if player_name:
@@ -143,7 +143,7 @@ def get_top_games(limit=3):
     try:
         query = """
             SELECT g.game_id, g.name as game_name, COUNT(ph.history_id) as matches_played
-            FROM player_history ph
+            FROM match_records ph
             JOIN games g ON ph.game_id = g.game_id
             GROUP BY g.game_id, g.name
             ORDER BY matches_played DESC
@@ -170,8 +170,8 @@ def get_recent_activity(limit=5):
     try:
         query = """
             SELECT p.player_name, g.name as game_name, ph.score, ph.is_winner, ph.created_at as played_at
-            FROM player_history ph
-            JOIN players p ON ph.player_id = p.player_id
+            FROM match_records ph
+            JOIN members p ON ph.player_id = p.player_id
             JOIN games g ON ph.game_id = g.game_id
             ORDER BY ph.created_at DESC
             LIMIT %s
@@ -215,11 +215,11 @@ def add_match_result(player_name, game_name, score, is_winner):
         cursor = connection.cursor()
 
         # 1. Get or create player_id
-        cursor.execute("SELECT player_id FROM players WHERE player_name = %s", (player_name,))
+        cursor.execute("SELECT player_id FROM members WHERE player_name = %s", (player_name,))
         row = cursor.fetchone()
         player_id = row[0] if row else None
         if not player_id:
-            cursor.execute("INSERT INTO players (player_name) VALUES (%s)", (player_name,))
+            cursor.execute("INSERT INTO members (player_name) VALUES (%s)", (player_name,))
             player_id = cursor.lastrowid
 
         # 2. Look up game_id
@@ -234,7 +234,7 @@ def add_match_result(player_name, game_name, score, is_winner):
         sql_score = score if score is not None and str(score).strip() != "" else None
 
         cursor.execute(
-            "INSERT INTO player_history (player_id, game_id, score, is_winner) VALUES (%s, %s, %s, %s)",
+            "INSERT INTO match_records (player_id, game_id, score, is_winner) VALUES (%s, %s, %s, %s)",
             (player_id, game_id, sql_score, 1 if is_winner else 0)
         )
         connection.commit()
@@ -260,7 +260,7 @@ def update_match_result(history_id, new_score, new_is_winner):
         cursor = connection.cursor()
         sql_score = new_score if new_score is not None and str(new_score).strip() != "" else None
         cursor.execute(
-            "UPDATE player_history SET score = %s, is_winner = %s WHERE history_id = %s",
+            "UPDATE match_records SET score = %s, is_winner = %s WHERE history_id = %s",
             (sql_score, 1 if new_is_winner else 0, history_id)
         )
         connection.commit()
@@ -283,7 +283,7 @@ def delete_match_result(history_id):
 
     try:
         cursor = connection.cursor()
-        cursor.execute("DELETE FROM player_history WHERE history_id = %s", (history_id,))
+        cursor.execute("DELETE FROM match_records WHERE history_id = %s", (history_id,))
         connection.commit()
         st.cache_data.clear()
         return True
@@ -304,15 +304,15 @@ def remove_player(player_name):
     try:
         cursor = connection.cursor()
 
-        cursor.execute("SELECT player_id FROM players WHERE player_name = %s", (player_name,))
+        cursor.execute("SELECT player_id FROM members WHERE player_name = %s", (player_name,))
         row = cursor.fetchone()
         if not row:
             print(f"⚠️ Player '{player_name}' not found.")
             return False
 
         player_id = row[0]
-        cursor.execute("DELETE FROM player_history WHERE player_id = %s", (player_id,))
-        cursor.execute("DELETE FROM players WHERE player_id = %s", (player_id,))
+        cursor.execute("DELETE FROM match_records WHERE player_id = %s", (player_id,))
+        cursor.execute("DELETE FROM members WHERE player_id = %s", (player_id,))
         connection.commit()
         st.cache_data.clear()
         return True
@@ -334,8 +334,8 @@ def get_game_champions(game_id, limit=3):
     try:
         query = """
             SELECT p.player_name, COUNT(ph.history_id) as victory_count, MAX(ph.score) as peak_score
-            FROM player_history ph
-            JOIN players p ON ph.player_id = p.player_id
+            FROM match_records ph
+            JOIN members p ON ph.player_id = p.player_id
             WHERE ph.game_id = %s AND ph.is_winner = 1
             GROUP BY p.player_id
             ORDER BY victory_count DESC, peak_score DESC
