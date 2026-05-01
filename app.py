@@ -14,7 +14,7 @@ import streamlit as st
 import pandas as pd
 import streamlit.components.v1 as components
 import plotly.graph_objects as go
-from db_manager import fetch_player_logs, fetch_boardgame_stats, record_match_outcome, remove_match_outcome, edit_match_outcome, delete_player, fetch_popular_titles, fetch_champions_for_title, fetch_latest_events
+from db_manager import get_play_history, get_game_attributes, add_match_result, delete_match_result, update_match_result, remove_player, get_top_games, get_game_champions, get_recent_activity
 from recommender import Recommender
 
 
@@ -44,7 +44,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-GAME_ATTRIBUTES = fetch_boardgame_stats()
+GAME_ATTRIBUTES = get_game_attributes()
 available_games = list(GAME_ATTRIBUTES.keys())
 
 # Player count lookup (not stored in DB, defined here for display)
@@ -93,7 +93,7 @@ dash_col1, dash_col2 = st.columns([1, 1])
 with dash_col1:
     st.markdown("### Most Popular Game")
     # Get just the #1 most played game
-    top_games = fetch_popular_titles(1)
+    top_games = get_top_games(1)
     if not top_games:
         st.info("No games played yet.")
     else:
@@ -101,7 +101,7 @@ with dash_col1:
         st.markdown(f"#### **{top_game['game_name']}** (*{top_game['matches_played']} total plays*)")
         
         st.markdown(" **Top Champions:**")
-        top_players = fetch_champions_for_title(top_game['game_id'], 3)
+        top_players = get_game_champions(top_game['game_id'], 3)
         if not top_players:
             st.write("  No winners recorded yet.")
         else:
@@ -151,7 +151,7 @@ with dash_col1:
 
 with dash_col2:
     st.markdown("### Recent Activity Feed")
-    recent = fetch_latest_events(5)
+    recent = get_recent_activity(5)
     if not recent:
         st.info("No activity yet.")
     else:
@@ -1081,7 +1081,7 @@ st.markdown("""
 # -----------------------------------------------------------------------------
 # Data Loading & ML Engine Initialization (Optimized)
 # -----------------------------------------------------------------------------
-history_df = fetch_player_logs() # Cached
+history_df = get_play_history() # Cached
 rec_engine = None
 existing_players = []
 if not history_df.empty:
@@ -1115,7 +1115,7 @@ with col_data:
     # Display the user's top 3 best games (highest win count, or best score)
     st.markdown(f"### Profile for **{current_player}**")
 
-    player_history_df = fetch_player_logs(current_player)
+    player_history_df = get_play_history(current_player)
     
     if player_history_df.empty:
         st.info("No play history found.")
@@ -1255,7 +1255,7 @@ with col_data:
                     except ValueError:
                         st.error("Score must be a number or left empty.")
                         st.stop()
-                if record_match_outcome(current_player, new_game, parsed_score, new_is_winner):
+                if add_match_result(current_player, new_game, parsed_score, new_is_winner):
                     st.success(f"Successfully added {new_game} to history!")
                     st.rerun()
                 else:
@@ -1293,12 +1293,12 @@ with col_data:
                         except ValueError:
                             st.error("Score must be a number.")
                             st.stop()
-                    if edit_match_outcome(selected_row['history_id'], parsed_edit_score, edit_is_winner):
+                    if update_match_result(selected_row['history_id'], parsed_edit_score, edit_is_winner):
                         st.success("Successfully updated record!")
                         st.rerun()
             with edit_col2:
                 if st.button("🗑 Delete Record", key=f"delete_{selected_row['history_id']}"):
-                    if remove_match_outcome(selected_row['history_id']):
+                    if delete_match_result(selected_row['history_id']):
                         st.success("Successfully deleted record!")
                         st.rerun()
 
@@ -1306,7 +1306,7 @@ with col_data:
             st.markdown("### ⚠️ Danger Zone")
             if current_player != "-- Create New Player --":
                 if st.button("🗑 Delete Entire Player Profile", key="del_player_btn", type="primary"):
-                    if delete_player(current_player):
+                    if remove_player(current_player):
                         st.success(f"Player {current_player} deleted.")
                         st.rerun()
                     else:
