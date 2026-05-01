@@ -44,9 +44,9 @@ def get_db_connection():
 @st.cache_data(ttl=3600)
 def fetch_boardgame_stats():
     """
-    Retrieves all games from the `games` table and formats them into
+    Retrieves all games from the `game_catalog` table and formats them into
     the nested dictionary expected by the recommender system.
-    Falls back to local games.json if the DB is unreachable.
+    Falls back to empty dict if the DB is unreachable.
     """
     connection = get_db_connection()
     if not connection:
@@ -54,7 +54,7 @@ def fetch_boardgame_stats():
 
     try:
         cursor = connection.cursor(dictionary=True)
-        cursor.execute("SELECT * FROM games")
+        cursor.execute("SELECT * FROM game_catalog")
         records = cursor.fetchall()
 
         if not records:
@@ -62,7 +62,7 @@ def fetch_boardgame_stats():
 
         game_dict = {}
         for row in records:
-            name = row.pop("name", None) or row.pop("game_name", None)
+            name = row.pop("title", None) or row.pop("game_name", None)
             row.pop("game_id", None)
             game_dict[name] = row
 
@@ -84,7 +84,7 @@ def fetch_boardgame_stats():
 @st.cache_data(ttl=600)
 def fetch_player_logs(player_name=None):
     """
-    Retrieves match history via JOIN across players, games, player_history.
+    Retrieves match history via JOIN across members, game_catalog, match_records.
     Returns a pandas DataFrame.
     """
     connection = get_db_connection()
@@ -93,14 +93,14 @@ def fetch_player_logs(player_name=None):
 
     try:
         base_query = """
-            SELECT ph.history_id, p.player_name, g.name as game_name,
-                   ph.score, ph.is_winner, ph.created_at as played_at
-            FROM player_history ph
-            JOIN players p ON ph.player_id = p.player_id
-            JOIN games g   ON ph.game_id   = g.game_id
+            SELECT mr.history_id, m.player_name, gc.title as game_name,
+                   mr.score, mr.is_winner, mr.created_at as played_at
+            FROM match_records mr
+            JOIN members m  ON mr.player_id = m.player_id
+            JOIN game_catalog gc ON mr.game_id = gc.game_id
         """
         if player_name:
-            query  = base_query + " WHERE p.player_name = %s"
+            query  = base_query + " WHERE m.player_name = %s"
             params = (player_name,)
         else:
             query  = base_query
@@ -144,10 +144,10 @@ def fetch_popular_titles(limit=3):
 
     try:
         query = """
-            SELECT g.game_id, g.name as game_name, COUNT(ph.history_id) as matches_played
-            FROM player_history ph
-            JOIN games g ON ph.game_id = g.game_id
-            GROUP BY g.game_id, g.name
+            SELECT gc.game_id, gc.title as game_name, COUNT(mr.history_id) as matches_played
+            FROM match_records mr
+            JOIN game_catalog gc ON mr.game_id = gc.game_id
+            GROUP BY gc.game_id, gc.title
             ORDER BY matches_played DESC
             LIMIT %s
         """
@@ -171,11 +171,11 @@ def fetch_latest_events(limit=5):
 
     try:
         query = """
-            SELECT p.player_name, g.name as game_name, ph.score, ph.is_winner, ph.created_at as played_at
-            FROM player_history ph
-            JOIN players p ON ph.player_id = p.player_id
-            JOIN games g ON ph.game_id = g.game_id
-            ORDER BY ph.created_at DESC
+            SELECT m.player_name, gc.title as game_name, mr.score, mr.is_winner, mr.created_at as played_at
+            FROM match_records mr
+            JOIN members m  ON mr.player_id = m.player_id
+            JOIN game_catalog gc ON mr.game_id = gc.game_id
+            ORDER BY mr.created_at DESC
             LIMIT %s
         """
         df = pd.read_sql(query, connection, params=(limit,))
@@ -219,15 +219,15 @@ def record_match_outcome(player_name, game_name, score, is_winner):
         cursor = connection.cursor()
 
         # 1. Get or create player_id
-        cursor.execute("SELECT player_id FROM players WHERE player_name = %s", (player_name,))
+        cursor.execute("SELECT player_id FROM members WHERE player_name = %s", (player_name,))
         row = cursor.fetchone()
         player_id = row[0] if row else None
         if not player_id:
-            cursor.execute("INSERT INTO players (player_name) VALUES (%s)", (player_name,))
+            cursor.execute("INSERT INTO members (player_name) VALUES (%s)", (player_name,))
             player_id = cursor.lastrowid
 
         # 2. Look up game_id
-        cursor.execute("SELECT game_id FROM games WHERE name = %s", (game_name,))
+        cursor.execute("SELECT game_id FROM game_catalog WHERE title = %s", (game_name,))
         row = cursor.fetchone()
         if not row:
             print(f"⚠️ Game '{game_name}' not found in DB.")
@@ -239,7 +239,7 @@ def record_match_outcome(player_name, game_name, score, is_winner):
         sql_score = score if score is not None and str(score).strip() != "" else None
         
         cursor.execute(
-            "INSERT INTO player_history (player_id, game_id, score, is_winner) VALUES (%s, %s, %s, %s)",
+            "INSERT INTO match_records (player_id, game_id, score, is_winner) VALUES (%s, %s, %s, %s)",
             (player_id, game_id, sql_score, 1 if is_winner else 0)
         )
         connection.commit()
@@ -267,7 +267,7 @@ def edit_match_outcome(history_id, new_score, new_is_winner):
         sql_score = new_score if new_score is not None and str(new_score).strip() != "" else None
         
         cursor.execute(
-            "UPDATE player_history SET score = %s, is_winner = %s WHERE history_id = %s",
+            "UPDATE match_records SET score = %s, is_winner = %s WHERE history_id = %s",
             (sql_score, 1 if new_is_winner else 0, history_id)
         )
         connection.commit()
@@ -290,7 +290,7 @@ def remove_match_outcome(history_id):
 
     try:
         cursor = connection.cursor()
-        cursor.execute("DELETE FROM player_history WHERE history_id = %s", (history_id,))
+        cursor.execute("DELETE FROM match_records WHERE history_id = %s", (history_id,))
         connection.commit()
         st.cache_data.clear() # Clear cache on data modification
         return True
@@ -312,7 +312,7 @@ def delete_player(player_name):
         cursor = connection.cursor()
         
         # 1. Look up player_id
-        cursor.execute("SELECT player_id FROM players WHERE player_name = %s", (player_name,))
+        cursor.execute("SELECT player_id FROM members WHERE player_name = %s", (player_name,))
         row = cursor.fetchone()
         if not row:
             print(f"⚠️ Player '{player_name}' not found.")
@@ -321,10 +321,10 @@ def delete_player(player_name):
         player_id = row[0]
         
         # 2. Delete their history first (to respect foreign key constraints)
-        cursor.execute("DELETE FROM player_history WHERE player_id = %s", (player_id,))
+        cursor.execute("DELETE FROM match_records WHERE player_id = %s", (player_id,))
         
         # 3. Delete the player
-        cursor.execute("DELETE FROM players WHERE player_id = %s", (player_id,))
+        cursor.execute("DELETE FROM members WHERE player_id = %s", (player_id,))
         
         connection.commit()
         st.cache_data.clear() # Clear cache on data modification
@@ -346,11 +346,11 @@ def fetch_champions_for_title(game_id, limit=3):
         
     try:
         query = """
-            SELECT p.player_name, COUNT(ph.history_id) as victory_count, MAX(ph.score) as peak_score
-            FROM player_history ph
-            JOIN players p ON ph.player_id = p.player_id
-            WHERE ph.game_id = %s AND ph.is_winner = 1
-            GROUP BY p.player_id
+            SELECT m.player_name, COUNT(mr.history_id) as victory_count, MAX(mr.score) as peak_score
+            FROM match_records mr
+            JOIN members m ON mr.player_id = m.player_id
+            WHERE mr.game_id = %s AND mr.is_winner = 1
+            GROUP BY m.player_id
             ORDER BY victory_count DESC, peak_score DESC
             LIMIT %s
         """
