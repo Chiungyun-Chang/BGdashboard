@@ -2,8 +2,8 @@
 -- Run this script in your MySQL interface (e.g. phpMyAdmin, MySQL Workbench)
 -- to create the necessary tables for the boardgame recommendation system.
 
-CREATE DATABASE IF NOT EXISTS boardgame_tracker CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE boardgame_tracker;
+CREATE DATABASE IF NOT EXISTS bg_dashboard_v2 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE bg_dashboard_v2;
 
 -- 1. Players Table: Stores user accounts and their 4-digit PIN for simple login
 CREATE TABLE IF NOT EXISTS Players (
