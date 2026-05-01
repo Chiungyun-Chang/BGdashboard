@@ -1145,32 +1145,37 @@ with col_data:
                 traits = rec_engine.get_player_traits(current_player)
                 
                 # Use .get() to avoid KeyError 'person' or others
-                t_title = traits.get('title', 'You are a Versatile Gamer! 🎮')
+                t_title = traits.get('title', 'You are a Versatile Gamer')
                 t_desc = traits.get('desc', 'You have a balanced and adaptable playstyle.')
                 t_person = traits.get('person', 'Unknown')
                 t_status = traits.get('status', 'A mysterious figure in history.')
                 t_quote = traits.get('quote', '"Success is not final, failure is not fatal."')
+
+                # Strip all emojis from title
+                import re
+                t_title = re.sub(r'[^\w\s\-\'".,!?]', '', t_title).strip()
                 
-                st.markdown('<p style="color:#2b4c3e !important; font-weight:600; font-size:1.05rem; margin-bottom:8px;">Based on your tracking data, here is your analysis:</p>', unsafe_allow_html=True)
-                
+                # Top of white box (no bottom border — radar chart sits inside visually)
+                st.markdown('''
+                <div style="background:#FFFFFF; border:2.5px solid #B8C5B0; border-bottom:none; border-radius:18px 18px 0 0; padding:1.2rem 1.5rem 0.5rem 1.5rem; box-shadow:0 4px 15px rgba(107,142,111,0.12);">
+                    <p style="color:#2b4c3e; font-weight:700; font-size:1.05rem; margin:0;">Based on your tracking data, here is your analysis:</p>
+                </div>
+                ''', unsafe_allow_html=True)
+
                 # --- Radar Chart (Hexagon - 6 Attributes) ---
                 all_metrics = rec_engine.get_player_profile_metrics(current_player)
                 target_features = ["strategy", "luck", "negotiation", "deduction", "cooperation", "complexity"]
-                
-                # Filter and reorder categories
+
                 categories = []
                 values = []
                 for feat in target_features:
                     if feat in all_metrics:
-                        # Prettify labels
                         label = feat.replace('_', ' ').title()
-                        # Override Complexity label as requested
                         if label == "Complexity":
                             label = "Organization"
                         categories.append(label)
                         values.append(all_metrics[feat])
-                
-                # Close the loop
+
                 if categories:
                     categories += [categories[0]]
                     values += [values[0]]
@@ -1184,8 +1189,8 @@ with col_data:
                     theta=categories,
                     fill='toself',
                     name='Player Profile',
-                    line_color='#FFD700',
-                    fillcolor='rgba(255, 215, 0, 0.3)'
+                    line_color='#2b4c3e',
+                    fillcolor='rgba(43, 76, 62, 0.25)'
                 ))
                 fig.update_layout(
                     polar=dict(
@@ -1193,32 +1198,37 @@ with col_data:
                             visible=True,
                             range=[0, 1],
                             showticklabels=False,
-                            gridcolor='rgba(255,255,255,0.3)',
-                            linecolor='rgba(255,255,255,0.3)'
+                            gridcolor='rgba(43,76,62,0.2)',
+                            linecolor='rgba(43,76,62,0.2)'
                         ),
                         angularaxis=dict(
-                            tickfont=dict(color='#FFFFFF', size=12),
-                            gridcolor='rgba(255,255,255,0.3)',
-                            linecolor='rgba(255,255,255,0.3)'
+                            tickfont=dict(color='#2b4c3e', size=12),
+                            gridcolor='rgba(43,76,62,0.2)',
+                            linecolor='rgba(43,76,62,0.2)'
                         ),
-                        bgcolor='rgba(0,0,0,0)'
+                        bgcolor='rgba(255,255,255,0)'
                     ),
                     showlegend=False,
                     margin=dict(l=40, r=40, t=20, b=20),
                     height=300,
-                    paper_bgcolor='rgba(0,0,0,0)',
-                    plot_bgcolor='rgba(0,0,0,0)'
+                    paper_bgcolor='rgba(255,255,255,0)',
+                    plot_bgcolor='rgba(255,255,255,0)'
                 )
                 st.plotly_chart(fig, use_container_width=True, config={'staticPlot': True})
+
+                # Bottom closure of white box
+                st.markdown('''
+                <div style="background:#FFFFFF; border:2.5px solid #B8C5B0; border-top:none; border-radius:0 0 18px 18px; height:12px; margin-bottom:1rem; box-shadow:0 4px 15px rgba(107,142,111,0.12);"></div>
+                ''', unsafe_allow_html=True)
 
                 st.markdown(f"""
                 <div style="padding:1.5rem; border-radius:18px; border: 2.5px solid #B8C5B0; background-color: #FFFFFF; margin-bottom:10px; box-shadow: 0 4px 15px rgba(107,142,111,0.12);">
                     <h3 style="margin:0 0 10px 0; color: #2b4c3e; font-size:1.5rem; font-weight:700;">{t_title}</h3>
-                    <p style="margin:0 0 10px 0; color: #5D5D5D; font-size: 0.95rem; line-height:1.6;">{t_desc}</p>
+                    <p style="margin:0 0 10px 0; color: #555555; font-size: 0.95rem; line-height:1.6;">{t_desc}</p>
                     <div style="padding-top: 10px; border-top: 2px solid #E8DED0;">
                         <p style="margin:0 0 5px 0; color: #2b4c3e; font-weight: 600; font-size:0.95rem;">Historical Match: {t_person}</p>
-                        <p style="margin:0 0 5px 0; color: #5D5D5D; font-size: 0.9rem;"><i>{t_status}</i></p>
-                        <p style="margin:0; color: #5D5D5D; font-style: italic; font-size:0.9rem;">{t_quote}</p>
+                        <p style="margin:0 0 5px 0; color: #555555; font-size: 0.9rem;"><i>{t_status}</i></p>
+                        <p style="margin:0; color: #555555; font-style: italic; font-size:0.9rem;">{t_quote}</p>
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
