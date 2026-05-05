@@ -68,6 +68,7 @@ st.sidebar.markdown("""
     [data-testid="stSidebar"] p,
     [data-testid="stSidebar"] div,
     [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] h3,
     [data-testid="stSidebar"] .stMarkdown {
         color: #86473F !important;
     }
@@ -1222,8 +1223,17 @@ with col_data:
                 )
                 st.plotly_chart(fig, use_container_width=True, config={'staticPlot': True})
 
+                st.markdown("""
+                <style>
+                #personality-analysis h3,
+                #personality-analysis p,
+                #personality-analysis i {
+                    color: #86473F !important;
+                }
+                </style>
+                """, unsafe_allow_html=True)
                 st.markdown(f"""
-                <div style="padding:1.5rem; border-radius:18px; border: 2.5px solid #B8C5B0; background-color: #FFFFFF; margin-bottom:10px; box-shadow: 0 4px 15px rgba(107,142,111,0.12);">
+                <div id="personality-analysis" style="padding:1.5rem; border-radius:18px; border: 2.5px solid #B8C5B0; background-color: #FFFFFF; margin-bottom:10px; box-shadow: 0 4px 15px rgba(107,142,111,0.12);">
                     <h3 style="margin:0 0 10px 0; color: #86473F !important; font-size:1.5rem; font-weight:700;">{t_title}</h3>
                     <p style="margin:0 0 10px 0; color: #86473F !important; font-size: 0.95rem; line-height:1.6;">{t_desc}</p>
                     <div style="padding-top: 10px; border-top: 2px solid #E8DED0;">
