@@ -63,6 +63,16 @@ PLAYER_COUNT = {
 # -----------------------------------------------------------------------------
 # Admin Login (Secure via Env Var)
 # -----------------------------------------------------------------------------
+st.sidebar.markdown("""
+<style>
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] div,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] .stMarkdown {
+        color: #86473F !important;
+    }
+</style>
+""", unsafe_allow_html=True)
 st.sidebar.markdown("### 🔒 Admin Login")
 # Fetch password from environment (Cloud Secrets or .env)
 env_password = os.getenv("ADMIN_PASSWORD")
@@ -1214,12 +1224,12 @@ with col_data:
 
                 st.markdown(f"""
                 <div style="padding:1.5rem; border-radius:18px; border: 2.5px solid #B8C5B0; background-color: #FFFFFF; margin-bottom:10px; box-shadow: 0 4px 15px rgba(107,142,111,0.12);">
-                    <h3 style="margin:0 0 10px 0; color: #2b4c3e; font-size:1.5rem; font-weight:700;">{t_title}</h3>
-                    <p style="margin:0 0 10px 0; color: #555555; font-size: 0.95rem; line-height:1.6;">{t_desc}</p>
+                    <h3 style="margin:0 0 10px 0; color: #86473F !important; font-size:1.5rem; font-weight:700;">{t_title}</h3>
+                    <p style="margin:0 0 10px 0; color: #86473F !important; font-size: 0.95rem; line-height:1.6;">{t_desc}</p>
                     <div style="padding-top: 10px; border-top: 2px solid #E8DED0;">
-                        <p style="margin:0 0 5px 0; color: #2b4c3e; font-weight: 600; font-size:0.95rem;">Historical Match: {t_person}</p>
-                        <p style="margin:0 0 5px 0; color: #555555; font-size: 0.9rem;"><i>{t_status}</i></p>
-                        <p style="margin:0; color: #555555; font-style: italic; font-size:0.9rem;">{t_quote}</p>
+                        <p style="margin:0 0 5px 0; color: #86473F !important; font-weight: 600; font-size:0.95rem;">Historical Match: {t_person}</p>
+                        <p style="margin:0 0 5px 0; color: #86473F !important; font-size: 0.9rem;"><i>{t_status}</i></p>
+                        <p style="margin:0; color: #86473F !important; font-style: italic; font-size:0.9rem;">{t_quote}</p>
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
