@@ -531,12 +531,11 @@ st.markdown("""
         font-family: 'Space Grotesk', sans-serif !important;
         font-size: 1.05rem !important;
         background-color: #FFFFFF !important;
- color: #2b4c3e !important;
         border: 2.5px solid #6B8E6F !important;
         border-radius: 12px !important;
         padding: 0.8rem !important;
         transition: all 0.3s ease !important;
-        color: #F5F1E8 !important;
+        color: #86473F !important;
     }
     
     .stTextInput > div > div > input:focus,
@@ -545,7 +544,6 @@ st.markdown("""
         border-color: #A5B59D !important;
         box-shadow: 0 0 0 4px rgba(107, 142, 111, 0.15) !important;
         background-color: #FFFFFF !important;
- color: #2b4c3e !important;
     }
     
     /* buttons = sage green */
@@ -648,6 +646,14 @@ st.markdown("""
       /* checkbox */
     .stCheckbox {
         font-family: 'Space Grotesk', sans-serif !important;
+    }
+    
+    /* form and input labels */
+    .stTextInput label p,
+    .stSelectbox label p,
+    .stCheckbox label p,
+    .stCheckbox div[data-testid="stMarkdownContainer"] p {
+        color: #86473F !important;
     }
     
     /* form colors */
@@ -800,7 +806,7 @@ st.markdown("""
     [data-baseweb="popover"] li div,
     [data-baseweb="popover"] [role="option"] span,
     [data-baseweb="popover"] [role="option"] div {
-        color: #8B6F47 !important;
+        color: #86473F !important;
     }
     /* Rec card specific overrides */
     .rec-game-name {
@@ -1257,7 +1263,7 @@ with col_data:
         st.markdown("## 🛠 Admin Controls")
         
         # 1. Add New Match Result
-        st.markdown("### ➕ Add New Match Result")
+        st.markdown("<h3 style='color: #86473F !important; margin-top: 1rem; font-family: \"Space Grotesk\", sans-serif; font-weight: 600; font-size: 1.6rem;'>➕ Add New Match Result</h3>", unsafe_allow_html=True)
         with st.form("add_match_form", clear_on_submit=True):
             game_options = ["-- Select a Game --"] + available_games
             new_game = st.selectbox("Select Board Game", game_options)
