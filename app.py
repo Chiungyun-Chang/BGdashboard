@@ -531,11 +531,11 @@ st.markdown("""
         font-family: 'Space Grotesk', sans-serif !important;
         font-size: 1.05rem !important;
         background-color: #FFFFFF !important;
+        color: #2b4c3e !important;
         border: 2.5px solid #6B8E6F !important;
         border-radius: 12px !important;
         padding: 0.8rem !important;
         transition: all 0.3s ease !important;
-        color: #86473F !important;
     }
     
     .stTextInput > div > div > input:focus,
@@ -544,6 +544,7 @@ st.markdown("""
         border-color: #A5B59D !important;
         box-shadow: 0 0 0 4px rgba(107, 142, 111, 0.15) !important;
         background-color: #FFFFFF !important;
+        color: #2b4c3e !important;
     }
     
     /* buttons = sage green */
@@ -653,6 +654,17 @@ st.markdown("""
     .stSelectbox label p,
     .stCheckbox label p,
     .stCheckbox div[data-testid="stMarkdownContainer"] p {
+        color: #E8DED0 !important;
+    }
+    
+    .stForm .stTextInput label p,
+    .stForm .stSelectbox label p,
+    .stForm .stCheckbox label p,
+    .stForm .stCheckbox div[data-testid="stMarkdownContainer"] p {
+        color: #86473F !important;
+    }
+    
+    [data-testid="stSidebar"] .stTextInput label p {
         color: #86473F !important;
     }
     
@@ -806,7 +818,7 @@ st.markdown("""
     [data-baseweb="popover"] li div,
     [data-baseweb="popover"] [role="option"] span,
     [data-baseweb="popover"] [role="option"] div {
-        color: #86473F !important;
+        color: #2b4c3e !important;
     }
     /* Rec card specific overrides */
     .rec-game-name {
