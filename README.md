@@ -1,120 +1,74 @@
-#  Board Game Tracker
+# Board Game Dashboard & Recommender
 
-A Python app to track board game scores, analyze player performance, and recommend games using ML.
+A web dashboard that tracks a board game group's play history and recommends games each player hasn't tried yet, based on what they already play and win.
 
-**Team:** 3 members | **Stack:** Python · MySQL · Streamlit · scikit-learn · Plotly
+**Live demo:** https://bgdashboard.onrender.com
+> Hosted on Render's free plan. The first load after a quiet period can take about 30 seconds while the server wakes up.
 
----
+*Team project (3 members) for a Mission College course, Spring 2026.*
 
-##  Quick Start
+![Community dashboard](docs/screenshots/dashboard.png)
 
-### 1. Clone the repo
+## Features
+
+- **Community dashboard:** shows the most-played game, its top champions, and a live feed of recent results.
+- **Player profiles:** each player gets their personal-best games and a radar chart of play style (strategy, luck, negotiation, deduction, cooperation, organization).
+- **Game recommendations:** a k-nearest-neighbors model (cosine similarity) compares each unplayed game to the player's preference profile and ranks them with a match score.
+- **Game catalog:** browsable cards for 23 games with player count, play time, complexity and tags.
+- **Admin tools:** password-protected forms to log, edit or delete match results and manage players.
+
+| Player profile & recommendations | Game catalog |
+|---|---|
+| ![Recommendations](docs/screenshots/recommendations.png) | ![Explore games](docs/screenshots/explore-games.png) |
+
+## How the recommendations work
+
+1. **Game features:** each game is described by 8 numeric features between 0 and 1: strategy, luck, negotiation, deduction, deck building, cooperation, complexity and duration. These are derived from BoardGameGeek-style data (see `bgg.py`).
+2. **Player profile:** a weighted average of the features of games the player has played, weighted by how well they performed (wins and relative scores).
+3. **Matching:** k-nearest neighbors with cosine distance finds the unplayed games closest to that profile. Similarity is shown as the match percentage.
+
+## Tech stack
+
+Python · Streamlit · pandas · NumPy · scikit-learn · Plotly · MySQL-compatible cloud database · Render
+
+## Run locally
+
+Requirements: Python 3.11+ and a MySQL-compatible database (local MySQL, TiDB Cloud, Railway, etc.).
+
 ```bash
-git clone https://github.com/YOUR_USERNAME/board-game-tracker.git
-cd board-game-tracker
-```
-
-### 2. Install dependencies
-```bash
+git clone https://github.com/chiungyun-chang/BGdashboard.git
+cd BGdashboard
 pip install -r requirements.txt
-```
 
-### 3. Set up your database credentials
-```bash
-# Copy the template and fill in your own MySQL credentials
+# Create the tables
+mysql -u <user> -p < database_setup.sql
+
+# Add your database credentials
 cp .env.example .env
-```
-Edit `.env` with your MySQL host, username, and password.
+#   then edit .env: DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD
+#   add ADMIN_PASSWORD=<choose one> to unlock the admin forms
 
-### 4. Initialize the database
-```bash
-python db/init_db.py
-```
-
-### 5. Run the app
-```bash
 streamlit run app.py
 ```
 
----
+The app opens at http://localhost:8501.
 
-## Project Structure
+## Project structure
 
 ```
-board-game-tracker/
-├── app.py                  # Streamlit main app (UI entry point)
-├── recommender.py          # ML recommendation engine (KNN + fallback)
-├── requirements.txt        # Python dependencies
-├── .env.example            # DB credentials template (copy to .env)
-│
-├── data/
-│   └── game_attributes.py  # Game feature vectors for ML
-│
-├── db/
-│   ├── schema.sql          # MySQL table definitions
-│   ├── init_db.py          # Script to create tables + load sample data
-│   └── crud.py             # Database read/write functions
-│
-└── pages/                  # Streamlit multi-page components
-    ├── data_entry.py       # Add games, players, log sessions
-    ├── statistics.py       # Win rates, score charts
-    └── recommendations.py  # ML-powered game suggestions
+app.py               Streamlit UI: dashboard, catalog, profiles, admin forms
+recommender.py       KNN recommendation engine
+db_manager.py        Database connection and read/write functions
+bgg.py               Converts BoardGameGeek-style data into the 8 ML features
+data/                Game feature vectors and catalog data
+database_setup.sql   Table definitions
+render.yaml          Render deployment blueprint
 ```
 
----
-
-##  How the Recommendation Works
-
-1. **Game Attributes** — Each game has a feature vector (8 dimensions):
-   `strategy`, `luck`, `negotiation`, `deduction`, `deck_building`, `cooperation`, `complexity`, `duration`
-
-2. **Player Profile** — Built from the player's history:
-   weighted average of game vectors, weighted by the player's relative performance (win rate / score vs. others)
-
-3. **ML Matching** — KNN with cosine similarity finds unplayed games closest to the player's profile
-
-4. **Fallback** — If not enough data, uses statistical analysis:
-   find games the player excels at → identify their category → recommend similar unplayed games
-
----
-
-##  Team Roles
+## Team
 
 | Member | Area |
-|--------|------|
-| CY | ML Recommendation Engine (`recommender.py`, `data/`) |
-| R | Database + Backend (`db/`, MySQL schema, CRUD) |
-| yza| Frontend UI (`app.py`, `pages/`, Plotly charts) |
-
----
-
-##  Git Workflow
-
-```bash
-# Before starting work
-git pull origin main
-
-# Create your own branch
-git checkout -b feature/your-feature-name
-
-# After finishing
-git add .
-git commit -m "describe what you did"
-git push origin feature/your-feature-name
-
-# Then open a Pull Request on GitHub to merge into main
-```
-
----
-
-##  Key Libraries
-
-| Library | Purpose |
-|---------|---------|
-| `streamlit` | Web dashboard UI |
-| `pandas` | Data analysis |
-| `scikit-learn` | KNN recommendation model |
-| `plotly` | Interactive charts |
-| `mysql-connector-python` | MySQL database connection |
-| `python-dotenv` | Load credentials from `.env` |
-
+|---|---|
+| CY (Chiung-Yun Chang) | ML recommendation engine (`recommender.py`, `data/`) |
+| R | Database and backend (MySQL schema, CRUD) |
+| Yza | Front-end UI and Plotly charts |
